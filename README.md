@@ -8,7 +8,7 @@
 Aşağıdaki çalışmanın eksiksiz deney kodu, ön-kayıtlı hipotez kartları, arama yapılandırmaları, analiz betikleri ve deney kayıtları:
 
 > **Adil Ayar Bütçesi Altında Model Sıralaması: ML-100K'da EASE<sup>R</sup>, Ayarlı BPR ve LightGCN'in Ön-Kayıtlı Karşılaştırması**  
-> **Yazar:** Nazrin VALIBAYLI (`250801904@ostimteknik.edu.tr`) · **Danışman:** Ufuk ASIL — OSTİM Teknik Üniversitesi, Ankara, Türkiye
+> **Yazar:** Nazrin VALIBAYLI · **Danışman:** Ufuk ASIL — OSTİM Teknik Üniversitesi, Ankara, Türkiye
 
 ![Altı modelin varsayılan ve ayarlı eksen Recall@10 dağılımları](figures/sekil1_varsayilan_vs_ayarli.png)
 
