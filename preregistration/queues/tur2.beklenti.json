@@ -1,0 +1,262 @@
+{
+  "_aciklama": "ÖN-KAYIT TASLAĞI (K4 Tur 2, hipotez-tasarimcisi, 2026-10-10). Tur 1 KOŞARKEN ve Tur 1 sonuçlarına bakılmadan, kuyruk 'tur2' başlatılmadan ÖNCE yazıldı; koşumdan sonra değiştirilmez (düzeltme = tur2-v2 + yeni beklenti). Kartlar: hipotezler/H04.md (bpr-varsayilan-r10), H05.md (lightgcn-varsayilan-r10), H06.md (neumf-varsayilan-r10). Tek değişiklik her kolda --set valid_metric=Recall@10. Referans kol bpr-varsayilan bu kuyrukta deterministik olarak yeniden koşulur (beklenti_kontrol.py yalnız aynı kuyruk ve aşamadaki koşumları görür). lightgcn-varsayilan ve neumf-varsayilan referansları Tur 1'de koşuldu ve maliyet nedeniyle tekrarlanmaz. Bu iki kol için göreli kurallar aşağıdaki '_sef_eklemesi_gerekli' şablonuyla Tur 1 bittikten sonra ve tur2 başlamadan ÖNCE şef tarafından sayıya çevrilir (kaynak: tur1 run_id'leri; bu tur2 için ön-kayıttır, çünkü tur2'nin hiçbir koşumu yoktur). Aşama 1: '-kisa' kollar, s2020, --set epochs=3. Aşama 2: TAM, s2020-2021. Aşama 3: TAM, s2022-2024. n=5 için aşama 2 ve 3 birlikte sayılır. Yerleşim: 2 slot paralel (H05 satırları bir slotta, H04+H06 satırları diğerinde); torch iş parçacığı sayısı değiştirilmez. Paralel yük süreleri uzatacağı için egitim_sure_sn üst sınırı 2700 s'dir (300 epoch × 4.0 s × κ≤1.5 + %25 pay). Mekanik ön-kayıt (H04-H06): CPU determinizmi altında r10 kolunun eğitim yörüngesi, ebeveyninkiyle min(durma epoch'u)'na kadar aynıdır, bu yüzden seed başına Δ ≥ 0 beklenir. yon_vs kuralı bu nedenle en_az ≈ 0 ile yazıldı.",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: bpr-varsayilan-r10-kisa, lightgcn-varsayilan-r10-kisa, neumf-varsayilan-r10-kisa; seed 2020; --set epochs=3 --set valid_metric=Recall@10. Kontrol: override'ın uygulanması (şef metrics.json'da 'valid_metric': 'Recall@10' metnini Grep ile denetler; metin alanı betikle denetlenemez), köprü, split, süre.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.0,
+          "ust": 1.0,
+          "kaynak": "Recall@10 metrik tanımı gereği [0,1]"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 3
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 3
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 120
+        }
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: bpr-varsayilan (referans, deterministik tekrar), bpr-varsayilan-r10, lightgcn-varsayilan-r10, neumf-varsayilan-r10 × seed 2020, 2021; TAM konfig.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 8
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.1,
+          "ust": 0.28,
+          "kaynak": "ALT: Pop referansı valid R@10 0.1153 ± 0.0057 (hata-analizi §0) − 2 std ≈ 0.10. ÜST: literatur-cipa §5 mutlak test tavanı 0.30 − valid/test farkı 0.02 (§6.7) = 0.28 (türetilmiş). tur1 ile aynı"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "bpr-varsayilan",
+          "alt": 0.2126,
+          "ust": 0.2146,
+          "kaynak": "Determinizm: K3 koşumları 20261010-000058_bpr-varsayilan_s2020 = 0.2085, 20261010-000144_bpr-varsayilan_s2021 = 0.2187, ort. 0.2136 ± 0.001 (tur1.beklenti ile aynı kaynak)"
+        },
+        {
+          "tur": "yon_vs",
+          "varyant": "bpr-varsayilan-r10",
+          "referans": "bpr-varsayilan",
+          "beklenen": "+",
+          "en_az": -0.002,
+          "kaynak": "H04 mekanik ön-kayıt: yörünge özdeşliği → seed başına Δ ≥ 0; −0.002 = MRR tepesinden önce durma istisnası için pay (hata-analizi §5: Recall tepesi 10/10 koşumda MRR tepesinden SONRA). Aşım = valid_metric override'ı uygulanmamış ya da determinizm bozuk → teşhis"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "bpr-varsayilan-r10",
+          "referans": "bpr-varsayilan",
+          "en_cok": 0.02,
+          "kaynak": "H04: ölçülen en büyük MRR-seçim bedeli 0.0083 (hata-analizi §5) × ~2.4; durma kuralı yörüngeyi değiştirmez"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "bpr-varsayilan",
+          "en_cok": 40.0,
+          "kaynak": "tur1 ile aynı bütçe sınırı (koşum başına ≤ ~35 dk). lightgcn-varsayilan-r10 ≈ 300 epoch × 4.0 s = 20 dk ≈ 22× BPR; paralel yük iki kolu da yavaşlatır"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 2700
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 300
+        },
+        {
+          "tur": "aralik",
+          "varyant": "lightgcn-varsayilan-r10",
+          "alt": 0.17975,
+          "ust": 0.20675,
+          "kaynak": "M_L=ort(tur1-v2 lightgcn-varsayilan s2020 20261010-041805=0.1626, s2021 20261010-042253=0.2009)=0.18175; alt H05 mekanik Δ≥0 (−0.002 pay), üst H05 tavanı +0.025"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "neumf-varsayilan-r10",
+          "alt": 0.20915,
+          "ust": 0.23115,
+          "kaynak": "M_N=ort(tur1-v2 neumf-varsayilan s2020 20261010-041523=0.2141, s2021 20261010-042105=0.2082)=0.21115; alt H06 mekanik Δ≥0, üst H06 tavanı +0.020"
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: aynı dört kol × seed 2022, 2023, 2024 (aşama 2 ile birlikte n=5). Son aşamadan sonra kuyruk kapı koşmaz; şef `beklenti_kontrol.py --kuyruk tur2 --asama 3`'ü elle koşar. Karar kartların öldürme kuralıyla leaderboard'dan (eşleştirilmiş n=5) verilir. Determinizm kapısı (progress.jsonl özdeşliği) tahlilcide.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 12
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.1,
+          "ust": 0.28,
+          "kaynak": "aşama 2 ile aynı"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "bpr-varsayilan",
+          "alt": 0.2097,
+          "ust": 0.2117,
+          "kaynak": "Determinizm: K3 s2022 0.1987 (20261010-000238), s2023 0.2215 (-000311), s2024 0.2119 (-000419), ort. 0.2107 ± 0.001"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "bpr-varsayilan-r10",
+          "referans": "bpr-varsayilan",
+          "en_cok": 0.02,
+          "kaynak": "H04 tavanı (M6)"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "bpr-varsayilan",
+          "en_cok": 40.0,
+          "kaynak": "aşama 2 ile aynı"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 2700
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 300
+        }
+      ]
+    }
+  },
+  "_sef_eklemesi_gerekli": {
+    "ne_zaman": "Tur 1 tamamlanıp tur1 aşama-3 kapısı geçtikten SONRA, tur2 kuyruğu başlamadan ÖNCE. Sayılar yalnız tur1 run_id'lerinden alınır; tur2'den hiçbir veri kullanılmaz. Eklenen her kuralın 'kaynak' alanına run_id'ler yazılır.",
+    "asama_2_ek_kurallar": [
+      {
+        "tur": "aralik",
+        "varyant": "lightgcn-varsayilan-r10",
+        "alt": "M_L - 0.002",
+        "ust": "M_L + 0.025",
+        "kaynak": "M_L = ort(tur1 lightgcn-varsayilan s2020, s2021). Alt: H05 mekanik Δ ≥ 0 (−0.002 pay). Üst: H05 tavanı +0.025"
+      },
+      {
+        "tur": "aralik",
+        "varyant": "neumf-varsayilan-r10",
+        "alt": "M_N - 0.002",
+        "ust": "M_N + 0.020",
+        "kaynak": "M_N = ort(tur1 neumf-varsayilan s2020, s2021). Alt: H06 mekanik Δ ≥ 0. Üst: H06 tavanı +0.020"
+      }
+    ],
+    "asama_3_ek_kurallar": [
+      {
+        "tur": "aralik",
+        "varyant": "lightgcn-varsayilan-r10",
+        "alt": "M_L3 - 0.002",
+        "ust": "M_L3 + 0.025",
+        "kaynak": "M_L3 = ort(tur1 lightgcn-varsayilan s2022-2024)"
+      },
+      {
+        "tur": "aralik",
+        "varyant": "neumf-varsayilan-r10",
+        "alt": "M_N3 - 0.002",
+        "ust": "M_N3 + 0.020",
+        "kaynak": "M_N3 = ort(tur1 neumf-varsayilan s2022-2024)"
+      }
+    ],
+    "_dolduruldu": "2026-10-10 şef: tur1-v2 aşama-2 run'larından sayıya çevrildi, tur2 koşumu yokken (ön-kayıt korunur). Yerleşim: --paralel 1 (bellek kararı) — süre sınırları değişmedi."
+  },
+  "_kappa_olcumu": "κ = (lightgcn-varsayilan-r10 egitim_sure_sn / epoch_sayisi, paralel) / 4.0 s (seri duman, varyantlar/lightgcn-varsayilan/README.md). Tur 3-4 maliyet kapısının girdisidir (scripts/configs/arama/arama_protokolu.json → maliyet_kapisi)."
+}

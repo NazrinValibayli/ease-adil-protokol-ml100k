@@ -1,0 +1,363 @@
+{
+  "_aciklama": "ÖN-KAYIT TASLAĞI (K4 Tur 3 DOĞRULAMA kuyruğu, hipotez-tasarimcisi, 2026-10-10). Tur 1 koşarken yazıldı: Tur 1, Tur 2 ve arama sonuçlarının hiçbirine bakılmadı. Kapsam yalnız 5-seed DOĞRULAMA koşumlarıdır; aramanın kapıları kartlarda (H07-H09 'Arama kapıları') ve scripts/configs/arama/arama_protokolu.json'dadır. Kartlar: H07 (bpr-ayarli), H08 (itemknn-ayarli), H09 (neumf-ayarli). Referans her modelin KENDİ varsayılanıdır, valid_metric=R@10 eşdeğeriyle (kartın ebeveyni): bpr-varsayilan-r10, itemknn-varsayilan-r10 (yapı gereği itemknn-varsayilan ile özdeş), neumf-varsayilan-r10. Referanslar kuyrukta deterministik olarak yeniden koşulur, çünkü beklenti_kontrol.py yalnız aynı kuyruk ve aşamayı görür. NeuMF referansı maliyet nedeniyle yalnız aşama 2'de koşulur; aşama 3'te NeuMF'in kendi-varsayılan tavanı leaderboard'da (H09 öldürme kuralı) denetlenir. MRR'li varsayılana göre toplam Δ (= Δ_Z2 + Δ_ayar) leaderboard'da ayrıca raporlanır. Aşama 1: '-kisa' kollar, s2020, --set epochs=3 + seçilen hp. Aşama 2: TAM (epochs 300), s2020-2021. Aşama 3: TAM, s2022-2024. ÖZEL DURUM: bir modelin seçilen konfigi varsayılanla birebir aynıysa o modelin ayarlı kolu kuyruğa EKLENMEZ (arama_protokolu.json → secim_kurali); ayarlı satır = referans koşumları. Bu durumda min_kosum UYARI verebilir, şef kayda geçirir. Kural türleri beklenti_kontrol.py'nin desteklediklerindendir. 'arama_deneme_sayisi' ve 'arama_seed' metrikleri doğrulama koşumlarının .done metrics'ine sayısal yazılmalıdır. Yazılmazsa ikincil_aralik kuralı sessizce atlanır; bu durumda şef secilen_konfig.json → gerceklesen_deneme = 20 kontrolünü elle yapar (ZORUNLU, şefin bulgusu: Berling 2025 early_stop).",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: bpr-ayarli-kisa, itemknn-ayarli-kisa, neumf-ayarli-kisa; seed 2020; --set epochs=3 + secilen_konfig.json'daki hp. Kontrol: seçilen hp'nin RecBole config'ine ulaştığı (şef recbole_config.txt'de Grep ile bakar), köprü, split, n_param (NeuMF mlp seçimine göre).",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.0,
+          "ust": 1.0,
+          "kaynak": "Recall@10 metrik tanımı gereği [0,1]"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 3
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 3
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 120
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "arama_deneme_sayisi",
+          "alt": 20,
+          "ust": 20
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "arama_seed",
+          "alt": 2019,
+          "ust": 2019
+        }
+      ],
+      "_not": "n_param analitik: BPR 168128; ItemKNN 1; NeuMF mlp [128,64] 361153, [64,32,16] 347201, [32,16,8] 341121 (2627×128 gömme + MLP + tahmin katmanı)."
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: bpr-ayarli, itemknn-ayarli, neumf-ayarli + referanslar bpr-varsayilan-r10, itemknn-varsayilan-r10, neumf-varsayilan-r10 × seed 2020, 2021; TAM konfig (epochs 300).",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 12
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.1,
+          "ust": 0.28,
+          "kaynak": "Pop referansı − 2 std ≈ 0.10 (hata-analizi §0); mutlak tavan 0.30 − 0.02 = 0.28 (literatur-cipa §5, §6.7; türetilmiş)"
+        },
+        {
+          "tur": "yon_vs",
+          "varyant": "bpr-ayarli",
+          "referans": "bpr-varsayilan-r10",
+          "beklenen": "+",
+          "en_az": -0.015,
+          "kaynak": "H07: beklenen alt sınır −0.005 (çıpa M4 '+0.00…+0.02'; RecBole-GNN ML-1M en iyi lr = varsayılan; seed-2019 seçiminin taşınması) − 2-seed gürültü payı 0.010 (hata-analizi §4, tur1 ile aynı). Daha kötüsü: seçilen hp'nin uygulanmaması ya da arama kesikliği teşhisi"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "bpr-ayarli",
+          "referans": "bpr-varsayilan-r10",
+          "en_cok": 0.05,
+          "kaynak": "H07 / literatur-cipa §5 M4: herhangi bir modelin ayarla kazancı > +0.05 → kırmızı bayrak"
+        },
+        {
+          "tur": "yon_vs",
+          "varyant": "itemknn-ayarli",
+          "referans": "itemknn-varsayilan-r10",
+          "beklenen": "+",
+          "en_az": -0.015,
+          "kaynak": "H08: beklenen alt sınır −0.005 (Berling 2025 ItemKNN %+2.0, RecBole 1.2.0 ML-1M; seçim taşınması) − 2-seed gürültü 0.010"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "itemknn-ayarli",
+          "referans": "itemknn-varsayilan-r10",
+          "en_cok": 0.03,
+          "kaynak": "H08: göreli ≈ %+15; Berling 2025 ItemKNN ayar kazancı %+2.0'ın ~7 katı"
+        },
+        {
+          "tur": "yon_vs",
+          "varyant": "neumf-ayarli",
+          "referans": "neumf-varsayilan-r10",
+          "beklenen": "+",
+          "en_az": -0.005,
+          "kaynak": "H09: beklenen alt sınır +0.005 (Berling 2025 NeuMF val nDCG@10 0.1870→0.2266, %+21; RecBole-GNN ML-1M en iyi lr 1e-4) − 2-seed gürültü 0.010"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "neumf-ayarli",
+          "referans": "neumf-varsayilan-r10",
+          "en_cok": 0.08,
+          "kaynak": "H09: ≈ 2 × Berling 2025 NeuMF %+21 × ~0.19 (türetilmiş)"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "neumf-ayarli",
+          "referans": "bpr-ayarli",
+          "en_cok": 0.04,
+          "kaynak": "H09 / literatur-cipa §5 M3b tavanı: NeuMF − BPR > +0.04 (ayarlı kıyas; Rendle 2020, Anelli 2022 Tablo 4 NeuMF 0.157 < BPRMF 0.166)"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "bpr-varsayilan-r10",
+          "en_cok": 40.0,
+          "kaynak": "Bütçe: neumf-ayarli en kötü durumda 300 epoch × 3.4 s ≈ 17 dk ≈ 17-20× BPR (~1 dk); 40× = koşum başına ≤ ~40 dk sınırı"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 2700
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 300
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "arama_deneme_sayisi",
+          "alt": 20,
+          "ust": 20
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "arama_seed",
+          "alt": 2019,
+          "ust": 2019
+        },
+        {
+          "tur": "aralik",
+          "varyant": "bpr-varsayilan-r10",
+          "alt": 0.21865,
+          "ust": 0.22065,
+          "kaynak": "ort=0.21965 run'lar 20261010-074712_bpr-varsayilan-r10_s2020, 20261010-080022_bpr-varsayilan-r10_s2021; determinizm/eşdeğerlik (şef, tur3 başlamadan)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "itemknn-varsayilan-r10",
+          "alt": 0.20655,
+          "ust": 0.20755,
+          "kaynak": "ort=0.20705 run'lar 20261010-041424_itemknn-varsayilan_s2020, 20261010-041959_itemknn-varsayilan_s2021; determinizm/eşdeğerlik (şef, tur3 başlamadan)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "neumf-varsayilan-r10",
+          "alt": 0.21525,
+          "ust": 0.21725,
+          "kaynak": "ort=0.21625 run'lar 20261010-075732_neumf-varsayilan-r10_s2020, 20261010-080329_neumf-varsayilan-r10_s2021; determinizm/eşdeğerlik (şef, tur3 başlamadan)"
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: bpr-ayarli, itemknn-ayarli, neumf-ayarli + ucuz referanslar bpr-varsayilan-r10, itemknn-varsayilan-r10 × seed 2022, 2023, 2024 (aşama 2 ile birlikte n=5). Karar kartların öldürme kuralıyla leaderboard'dan verilir. Şef `beklenti_kontrol.py --kuyruk tur3 --asama 3`'ü elle koşar.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 15
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.1,
+          "ust": 0.28,
+          "kaynak": "aşama 2 ile aynı"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "bpr-ayarli",
+          "referans": "bpr-varsayilan-r10",
+          "en_cok": 0.05,
+          "kaynak": "H07 / M4"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "itemknn-ayarli",
+          "referans": "itemknn-varsayilan-r10",
+          "en_cok": 0.03,
+          "kaynak": "H08"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "neumf-ayarli",
+          "referans": "bpr-ayarli",
+          "en_cok": 0.04,
+          "kaynak": "H09 / M3b"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "bpr-varsayilan-r10",
+          "en_cok": 40.0,
+          "kaynak": "aşama 2 ile aynı"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 2700
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 300
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "arama_deneme_sayisi",
+          "alt": 20,
+          "ust": 20
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "arama_seed",
+          "alt": 2019,
+          "ust": 2019
+        },
+        {
+          "tur": "aralik",
+          "varyant": "bpr-varsayilan-r10",
+          "alt": 0.21743,
+          "ust": 0.21943,
+          "kaynak": "ort=0.21843 run'lar 20261010-080630_bpr-varsayilan-r10_s2022, 20261010-081234_bpr-varsayilan-r10_s2023, 20261010-082319_bpr-varsayilan-r10_s2024; determinizm/eşdeğerlik (şef, tur3 başlamadan)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "itemknn-varsayilan-r10",
+          "alt": 0.20727,
+          "ust": 0.20827,
+          "kaynak": "ort=0.20777 run'lar 20261010-042950_itemknn-varsayilan_s2022, 20261010-044124_itemknn-varsayilan_s2023, 20261010-073407_itemknn-varsayilan_s2024; determinizm/eşdeğerlik (şef, tur3 başlamadan)"
+        }
+      ]
+    }
+  },
+  "_sef_eklemesi_gerekli": {
+    "ne_zaman": "Tur 2 bittikten SONRA, tur3 doğrulama kuyruğu başlamadan ÖNCE. Kaynak yalnız tur1 ve tur2 run_id'leridir. Determinizm kuralları: referans tekrarları önceki kuyruktaki aynı (varyant, seed) koşumlarıyla bit-bit aynı olmalıdır.",
+    "asama_2_ek_kurallar": [
+      {
+        "tur": "aralik",
+        "varyant": "bpr-varsayilan-r10",
+        "alt": "M_B2 - 0.001",
+        "ust": "M_B2 + 0.001",
+        "kaynak": "M_B2 = ort(tur2 bpr-varsayilan-r10 s2020, s2021); determinizm"
+      },
+      {
+        "tur": "aralik",
+        "varyant": "itemknn-varsayilan-r10",
+        "alt": "M_K2 - 0.0005",
+        "ust": "M_K2 + 0.0005",
+        "kaynak": "M_K2 = ort(tur1 itemknn-varsayilan s2020, s2021); H08 R@10 eşdeğerliği (TraditionalTrainer tek epoch)"
+      },
+      {
+        "tur": "aralik",
+        "varyant": "neumf-varsayilan-r10",
+        "alt": "M_N2 - 0.001",
+        "ust": "M_N2 + 0.001",
+        "kaynak": "M_N2 = ort(tur2 neumf-varsayilan-r10 s2020, s2021); determinizm"
+      }
+    ],
+    "asama_3_ek_kurallar": [
+      {
+        "tur": "aralik",
+        "varyant": "bpr-varsayilan-r10",
+        "alt": "M_B3 - 0.001",
+        "ust": "M_B3 + 0.001",
+        "kaynak": "M_B3 = ort(tur2 bpr-varsayilan-r10 s2022-2024)"
+      },
+      {
+        "tur": "aralik",
+        "varyant": "itemknn-varsayilan-r10",
+        "alt": "M_K3 - 0.0005",
+        "ust": "M_K3 + 0.0005",
+        "kaynak": "M_K3 = ort(tur1 itemknn-varsayilan s2022-2024)"
+      }
+    ],
+    "_dolduruldu": "2026-10-10 şef: tur1/tur2 run'larından sayıya çevrildi, tur3 koşumu yokken."
+  }
+}

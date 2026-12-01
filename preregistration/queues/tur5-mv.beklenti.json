@@ -1,0 +1,64 @@
+{
+  "_aciklama": "ÖN-KAYIT (K4 Tur 5, H12 ayarlı eksen DOĞRULAMA kuyruğu, deney-yurutucu, 2026-10-12). Şef kararıyla ('ön-kayıtlı haliyle koşulur; sınırlılık beyanı') arama-multivae KOŞULMADAN yazıldı. Kuyruğun kendisi arama bittikten sonra kuyruk_uret.py tur5-mv ile üretilir (şef talimatı); koşumdan sonra değiştirilmez, düzeltme gerekirse tur5-mv-v2 açılır. Kart hipotezler/H12.md. Kol: multivae-ayarli = rakip_kos --model MultiVAE --config varsayilan.yaml --params-json <arama-multivae en_iyi.json> --set valid_metric=Recall@10 --set stopping_step=25 --set epochs=300. Ebeveyn ve çapraz referans: bpr-ayarli, tur3/tur4 komutuyla birebir; bit-bit tekrar beklenir. Ölçülmüş RecBole gerçeği: epoch başına 1 güncelleme; anneal_cap 0.02 ile 0.2 eşdeğer. Sınırlılık olarak beyan edilir; aralıklar bu yüzden GEVŞETİLMEDİ (M6). Karar H12 öldürme kuralıyla leaderboard'dan verilir: n=5, Δ ≥ +0.008 VE ham p < 0.05.",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: multivae-ayarli-kisa, s2020, seçilen hp (en_iyi.json) + ayarlı eksen override'ları, --set epochs=3. Kontrol: hp'nin recbole_config.txt'e ulaşması (şef Grep: learning_rate, dropout_prob, anneal_cap, mlp_hidden_size), köprü, split, n_param (mlp seçimine göre), arama meta alanları.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "Recall@10 metrik tanımı gereği [0,1]"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 713811, "ust": 2301411, "kaynak": "ölçülen: mlp [200] 713811, [600] 2137811, [600,200] 2301411"},
+        {"tur": "ikincil_aralik", "metrik": "n_train_batch", "alt": 1, "ust": 1, "kaynak": "ölçülen: UserDataLoader (H12.md Sonuç)"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 3},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 120},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: multivae-ayarli + bpr-ayarli × s2020, s2021, TAM konfig.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 4},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "ALT: Pop referansı − 2 std ≈ 0.10 (hata-analizi §0). ÜST: H12 'Mutlak valid R@10 > 0.28 → İNCELE'"},
+        {"tur": "aralik", "varyant": "bpr-ayarli", "alt": 0.2303, "ust": 0.2323, "kaynak": "Determinizm: bpr-ayarli s2020 0.2260 / s2021 0.2365 (tur3 = tur4 bit-bit), ortalama 0.23125 ± 0.001"},
+        {"tur": "yon_vs", "varyant": "multivae-ayarli", "referans": "bpr-ayarli", "beklenen": "+", "en_az": -0.025, "kaynak": "H12 beklenen aralık Δ ∈ [−0.015, +0.022] (merkez +0.004; Anelli 2022, Berling 2025 RecBole yolu −0.004, Milogradskii 2024). Alt uç −0.015 − 2-seed gürültü payı 0.010 = −0.025. Daha kötüsü → teşhis (eksik eğitim / kesik arama, hp uygulanması)"},
+        {"tur": "tavan", "varyant": "multivae-ayarli", "referans": "bpr-ayarli", "en_cok": 0.045, "kaynak": "H12 'Δ R@10 > +0.045 → KIRMIZI BAYRAK'. Tetiklenirse sızıntı denetimi: history_item_matrix yalnız train mi, değerlendirmede geçmiş maskesi"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 15.0, "kaynak": "Ölçülen: MultiVAE ≤ ~2.0 s/epoch × ≤300 + ~30 s ≈ ≤ ~10.5 dk; bpr-ayarli 64–116 s → ≤ ~8×. 15× ≈ koşum başına ≤ ~21 dk (satır sınırı 30 dk)"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 2301411, "kaynak": "BPR 168128; MultiVAE ≤ 2301411"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: multivae-ayarli + bpr-ayarli × s2022, 2023, 2024 (n=5). Karar: H12 öldürme kuralı, leaderboard (eşleştirilmiş, ebeveyn bpr-ayarli). Yön kuralı bu aşamada YOK; tavanlar M6 gereği tekrarlanır.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 6},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "aralik", "varyant": "bpr-ayarli", "alt": 0.2291, "ust": 0.2311, "kaynak": "Determinizm: bpr-ayarli s2022 0.2240 / s2023 0.2369 / s2024 0.2295, ortalama 0.23013 ± 0.001"},
+        {"tur": "tavan", "varyant": "multivae-ayarli", "referans": "bpr-ayarli", "en_cok": 0.045, "kaynak": "aşama 2 ile aynı (H12 kırmızı bayrak)"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 15.0, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 2301411},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    }
+  }
+}

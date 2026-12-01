@@ -1,0 +1,49 @@
+{
+  "_aciklama": "ÖN-KAYIT (K3, rakip-kurucu, 2026-10-09): kuyruk k3-baseline başlatılmadan ve rakip_kos.py ile HİÇBİR koşum yapılmadan ÖNCE yazıldı; koşum sonrası değiştirilmez. Kural türleri beklenti_kontrol.py'nin desteklediklerinden. Varyant adları: aşama 1-2 'baseline-kisa' / 'bpr-varsayilan-kisa' (kısaltılmış eğitim; replikasyon_kapisi.py yalnız varyant adına baktığı için kısaltılmış koşumlar 'baseline' adını TAŞIMAZ, aksi hâlde replikasyon ortalamasına karışırlardı); aşama 3 'baseline' (replikasyon.yaml = quick-start test.yaml birebir) / 'bpr-varsayilan' (varsayilan.yaml = saf RecBole varsayılanı).",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — baseline-kisa, seed 2020, epochs=3: kod yolu (Config→split→fit→köprü) çalışıyor mu, split kayıtla eşleşiyor mu",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "Recall@10 metrik tanımı gereği [0,1]"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 168128}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ — her iki kol (baseline-kisa, bpr-varsayilan-kisa) × seed 2020, 2021; epochs=20 (tam koşumda en iyi epoch literatürde 85). Mekanik + 'öğreniyor mu' + sızıntı üst sınırı.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "aralik", "alt": 0.03, "ust": 0.2495, "kaynak": "ALT: kısaltılmış eğitim (20 epoch; literatür logunda en iyi epoch 85 ve epoch 0 valid MRR@10 = 0.0205, RecBole v1.2.1 general.rst) çıpanın çok altında kalabilir → alt sınır yalnız 'öğreniyor' kanıtı: tam sıralamada rastgele öneri Recall@10 ≈ 10/(1682−86) ≈ 0.0063 (türetilmiş; 86 = kullanıcı başı ortalama train etkileşimi), alt sınır bunun ~5 katı. ÜST: literatür valid R@10 üst 0.2195 + 2×tolerans 0.015 = 0.2495 (notlar/literatur-cipa.md §3 KIRMIZI-üstü sınırı); kısaltılmış eğitimin tam eğitimin literatür değerini aşması sızıntı/protokol şüphesidir."},
+        {"tur": "sure_orani", "referans": "baseline-kisa", "en_cok": 3.0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.5, "ust": 600},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 168128},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 20}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM — baseline × 5 seed (2020–2024) + bpr-varsayilan × 5 seed, tam epoch + erken durdurma (stopping_step 10, valid_metric MRR@10). Kuyruk.py son aşamadan sonra kapı koşmaz; şef `beklenti_kontrol.py --asama 3` ve replikasyon_kapisi.py'yi elle koşar.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 10},
+        {"tur": "aralik", "varyant": "baseline", "alt": 0.2019, "ust": 0.2345, "kaynak": "RecBole quick-start BPR ml-100k best-valid Recall@10 0.2195 (docs v1.2.1 general.rst @9a6f63d, test.yaml) ve 0.2169 (README v1.2.1) ± tolerans 0.015 (iki resmî koşum arası test farkı 0.0155; notlar/literatur-cipa.md §3 Seçenek A) — replikasyon kapısının YEŞİL aralığı"},
+        {"tur": "aralik", "varyant": "bpr-varsayilan", "alt": 0.1869, "ust": 0.2495, "kaynak": "Literatürde saf-varsayılan konfig (batch 2048, epochs 300, load_col rating+timestamp) için valid değeri YOK; test.yaml'dan farkı yalnız train_batch_size/epochs/load_col (literatur-cipa.md §2.1 KRİTİK FARK) → çıpa 0.2169–0.2195 ± 2×tolerans (SARI bandı, §3). Dışına çıkış: varsayılan eksenin BPR kolu replikasyon kolundan beklenmedik ölçüde ayrışıyor → teşhis."},
+        {"tur": "sure_orani", "referans": "baseline", "en_cok": 3.0},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 168128},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 1, "ust": 1800}
+      ]
+    }
+  }
+}

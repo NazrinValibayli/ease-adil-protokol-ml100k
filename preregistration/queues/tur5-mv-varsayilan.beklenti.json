@@ -1,0 +1,58 @@
+{
+  "_aciklama": "ÖN-KAYIT (K4 Tur 5, H12 varsayılan eksen kolu, deney-yurutucu, 2026-10-12). Şef kararıyla yazıldı: 'H12 ön-kayıtlı haliyle koşulur; sınırlılık beyanı'. Yazıldığı anda HİÇBİR H12 sonucu yoktu; yalnız foreground dumanlar vardı: fg-duman-multivae-varsayilan-kisa_s2020, 3 epoch, R@10 0.0457; determinizm tekrarı bit-bit aynı. Koşumdan sonra değiştirilmez; düzeltme gerekirse tur5-mv-varsayilan-v2 açılır. Kart hipotezler/H12.md 'Eşlik eden kol'. Kol: multivae-varsayilan = rakip_kos --model MultiVAE --config varsayilan.yaml; override yok (MRR@10, sabır 10, epochs 300, lr 1e-3, mlp [600], latent 128, dropout 0.5, anneal_cap 0.2). Ebeveyn ve referans: bpr-varsayilan, aynı kuyrukta deterministik olarak yeniden koşulur. Ölçülmüş RecBole-varsayılanı gerçeği: n_train_batch=1, yani epoch başına 1 güncelleme (UserDataLoader). Eksik eğitim riski bu yüzden yüksektir. Aşağıdaki alt sınır kartın aralığından türetildi ve bu bilgiyle GEVŞETİLMEDİ (M6). İhlal çıkarsa teşhis yapılır; sınırlılık beyanı kararın yerine geçmez. Bu kolun kararı kart kararına GİRMEZ.",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: multivae-varsayilan-kisa, s2020, --set epochs=3. Kontrol: Trainer yolu, köprü, split, n_param (mlp [600]), yığın sayısı (ölçülmüş RecBole gerçeği: 1).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "Recall@10 metrik tanımı gereği [0,1]"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 2137811, "ust": 2137811, "kaynak": "ölçülen (duman 20261012-141416): 1683→600→128 kodlayıcı + 64→600→1683 çözücü"},
+        {"tur": "ikincil_aralik", "metrik": "n_train_batch", "alt": 1, "ust": 1, "kaynak": "ölçülen: UserDataLoader, 943 kullanıcı / 2048 (H12.md Sonuç, öncül bulgusu)"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 3},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 120}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: multivae-varsayilan + bpr-varsayilan × s2020, s2021, TAM konfig.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 4},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "ALT: Pop referansı valid R@10 0.1153 − 2 std ≈ 0.10 (hata-analizi §0). ÜST: H12 'Mutlak valid R@10 > 0.28 → İNCELE'"},
+        {"tur": "aralik", "varyant": "bpr-varsayilan", "alt": 0.2126, "ust": 0.2146, "kaynak": "Determinizm: bpr-varsayilan s2020 0.2085 / s2021 0.2187, ortalama 0.2136 ± 0.001"},
+        {"tur": "yon_vs", "varyant": "multivae-varsayilan", "referans": "bpr-varsayilan", "beklenen": "+", "en_az": -0.04, "kaynak": "H12 varsayılan kol beklentisi Δ_v ∈ [−0.030, +0.030] (Berling 2025 varsayılan/Grid 0.954 × (0.2306 + 0.004) ≈ 0.224; aşağı pay sabır-10 riskinden). Alt uç −0.030 − 2-seed gürültü payı 0.010 = −0.040. Daha kötüsü → teşhis (eksik eğitim: best_epoch ve öğrenme eğrisi; 1 güncelleme/epoch)"},
+        {"tur": "tavan", "varyant": "multivae-varsayilan", "referans": "bpr-varsayilan", "en_cok": 0.045, "kaynak": "H12 'Δ R@10 > +0.045 → KIRMIZI BAYRAK' (≈ 2 × en büyük kaynaklı yol, Anelli 2022 +0.024). Kart bu eşiği ana karşıtlık için tanımlar; varsayılan kola 'aynı kural' der"},
+        {"tur": "sure_orani", "referans": "bpr-varsayilan", "en_cok": 20.0, "kaynak": "Ölçülen: MultiVAE ≈1.9 s/epoch × ≤300 + ~30 s kurulum ≈ ≤10 dk; bpr-varsayilan 32–68 s → ≤ ~12×. 20× ≈ koşum başına ≤ ~17 dk (satır sınırı 25 dk)"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 2137811, "kaynak": "BPR 168128, MultiVAE [600] 2137811"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: multivae-varsayilan + bpr-varsayilan × s2022, 2023, 2024 (n=5). Yön kuralı bu aşamada YOK (tur1 düzeni); karar H12 kuralıyla leaderboard'dan verilir, kart kararına girmez. Bimodal seed dağılımı (best_epoch < 20) raporlanır, öldürme değildir (kart).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 6},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "aralik", "varyant": "bpr-varsayilan", "alt": 0.2097, "ust": 0.2117, "kaynak": "Determinizm: bpr-varsayilan s2022 0.1987 / s2023 0.2215 / s2024 0.2119, ortalama 0.2107 ± 0.001"},
+        {"tur": "tavan", "varyant": "multivae-varsayilan", "referans": "bpr-varsayilan", "en_cok": 0.045, "kaynak": "aşama 2 ile aynı (H12 kırmızı bayrak)"},
+        {"tur": "sure_orani", "referans": "bpr-varsayilan", "en_cok": 20.0, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 2137811},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300}
+      ]
+    }
+  }
+}

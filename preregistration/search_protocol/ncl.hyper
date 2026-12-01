@@ -1,0 +1,5 @@
+learning_rate loguniform -9.210340,-4.605170
+ssl_reg choice [1e-06,1e-07]
+proto_reg choice [1e-06,1e-07,1e-08]
+ssl_temp choice [0.05,0.07,0.1]
+num_clusters choice [100]

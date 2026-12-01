@@ -1,0 +1,58 @@
+{
+  "_aciklama": "ÖN-KAYIT (K4 Tur 5, H11 varsayılan eksen kolu, deney-yurutucu, 2026-10-12). Kart hipotezler/H11.md 'Eşlik eden kol' bölümünden türetildi. Yazıldığı anda kuyruk tur5-varsayilan'dan HİÇBİR koşum yoktu. Yalnız foreground dumanlar vardı: fg-duman-ease-varsayilan_s2020 0.2389, determinizm tekrarı bit-bit aynı. Bu dosya koşumdan sonra değiştirilmez; düzeltme gerekirse tur5-varsayilan-v2 açılır. Kol: ease-varsayilan = rakip_kos --model EASE --config varsayilan.yaml (override yok, reg_weight 250). Ebeveyn ve referans: bpr-varsayilan, aynı kuyrukta deterministik olarak yeniden koşulur (tur1 tasarımı; beklenti_kontrol yalnız aynı kuyruk ve aşamayı görür). EASE kapalı formludur (TraditionalTrainer, tek geçiş): epochs, valid_metric ve stopping_step etkisizdir; duman 20261012-141248 bunu bit-bit doğruladı. Bu kolun kararı kart kararına GİRMEZ; iki-eksen tutarlılığı leaderboard'da raporlanır. MultiVAE varsayılan kolu ayrı kuyruktadır (tur5-mv-varsayilan; H12 duman öncül bulgusu nedeniyle şef kararı bekler).",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: ease-varsayilan-kisa, s2020, --set epochs=3 (etkisiz). Kart H11 duman kapıları: TraditionalTrainer → epoch_sayisi=1, best_epoch=0, kopru_tutarli=1, split eşleşmesi, n_param=1 (dummy_param).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "Recall@10 metrik tanımı gereği [0,1]"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "best_epoch", "alt": 0, "ust": 0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 120}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: ease-varsayilan + bpr-varsayilan × s2020, s2021, TAM konfig.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 4},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "ALT: Pop referansı valid R@10 0.1153 − 2 std ≈ 0.10 (hata-analizi §0). ÜST: H11 'Mutlak valid R@10 > 0.28 → İNCELE' (literatur-cipa §5 mutlak tavanı 0.30 − 0.02)"},
+        {"tur": "aralik", "varyant": "bpr-varsayilan", "alt": 0.2126, "ust": 0.2146, "kaynak": "Determinizm: bpr-varsayilan s2020 0.2085 / s2021 0.2187 (K3, tur1, tur1-v2, tur2'de bit-bit aynı), ortalama 0.2136 ± 0.001. Dışarı çıkış = ortam kayması"},
+        {"tur": "yon_vs", "varyant": "ease-varsayilan", "referans": "bpr-varsayilan", "beklenen": "+", "en_az": -0.005, "kaynak": "H11 varsayılan kol beklentisi Δ_v ∈ [+0.005, +0.050] (Berling 2025 EASE varsayılan/Grid 0.974 × (0.2306 + 0.015) ≈ 0.239). Alt sınır +0.005 − 2-seed gürültü payı 0.010 (hata-analizi §4; tur1 ile aynı pay) = −0.005. Daha kötüsü → teşhis (EASE inter_matrix, full_sort_predict biçimi)"},
+        {"tur": "tavan", "varyant": "ease-varsayilan", "referans": "bpr-varsayilan", "en_cok": 0.06, "kaynak": "H11 kırmızı bayrak eşiği Δ R@10 > +0.060 (en büyük kaynaklı göreli fark Anelli 2022 EASE/BPRMF %+16.9 × 1.5). Kart bu eşiği ana karşıtlık için tanımlar; varsayılan kol için kart yalnız mutlak 0.28 verir. Aynı eşik burada da sızıntı soruşturmasını tetikler (M6)"},
+        {"tur": "sure_orani", "referans": "bpr-varsayilan", "en_cok": 3.0, "kaynak": "Ölçülen: EASE duman toplam 11–41 s (ilk süreç ısınması dahil), bpr-varsayilan 32–68 s (tur2) → oran ≲ 1. 3× = kapalı form beklenenden yavaşsa (ters alma ölçek hatası) yakalanır"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 168128, "kaynak": "EASE 1 (dummy_param), BPR 168128"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: ease-varsayilan + bpr-varsayilan × s2022, 2023, 2024 (aşama 2 ile birlikte n=5). Yön kuralı bu aşamada YOK (tur1 düzeni): karar H11 'Ön-kayıtlı karar' kuralıyla leaderboard'dan verilir (Δ_v ≥ +0.008 VE ham p < 0.05; kart kararına girmez). Tavanlar M6 gereği tekrarlanır.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 6},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "aralik", "varyant": "bpr-varsayilan", "alt": 0.2097, "ust": 0.2117, "kaynak": "Determinizm: bpr-varsayilan s2022 0.1987 / s2023 0.2215 / s2024 0.2119, ortalama 0.2107 ± 0.001"},
+        {"tur": "tavan", "varyant": "ease-varsayilan", "referans": "bpr-varsayilan", "en_cok": 0.06, "kaynak": "aşama 2 ile aynı (H11 kırmızı bayrak)"},
+        {"tur": "sure_orani", "referans": "bpr-varsayilan", "en_cok": 3.0, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 168128},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300}
+      ]
+    }
+  }
+}

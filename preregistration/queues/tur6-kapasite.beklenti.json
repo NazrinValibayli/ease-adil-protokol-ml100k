@@ -1,0 +1,75 @@
+{
+  "_aciklama": "ÖN-KAYIT (K4 Tur 6 ek kartı H14 kapasite denetimi, hipotez-tasarimcisi, 2026-10-14; hakem-yeni-tur1 B6). Bu dosya tur6-kapasite kuyruğundan ve herhangi bir embedding_size≠64 koşumundan ÖNCE yazıldı (glob runs/*d128*, runs/*d256* boş, 2026-10-14). H11/H12 sonuçları ve iki test açılışı biliniyor; kollar YALNIZ doğrulamada koşar, test kilidi kapalı (--test-kilidi-ac YOK). Koşumdan sonra değiştirilmez; düzeltme gerekirse tur6-kapasite-v2 açılır. Kart hipotezler/H14.md. Kollar: <m>-ayarli-d<d> = ebeveyn <m>-ayarli komutu (rakip_kos --params-json <arama-<m> en_iyi.json> --set valid_metric=Recall@10 --set stopping_step=25; epochs 300 RecBole varsayılanı) + --set embedding_size=<d>, m ∈ {bpr, lightgcn}, d ∈ {128, 256}. Referanslar (deterministik tekrar, bit-bit beklenir): ease-ayarli (tur5 komutu birebir) ve bpr-ayarli (tur3/tur4/tur5 komutu birebir). lightgcn-ayarli kuyrukta tekrarlanmaz (5 × ~13 dk); ebeveyn = tur4 koşumları (20261011-131924/133509/134719/135912/141224), aralık kuralları bu koşumların değerlerinden. Bu dosya karar vermez; karar H14 kuralıyla leaderboard'dan (eşleştirilmiş n=5). n_param kuralı aralık olarak yazıldı (kontrol betiği varyant filtresi desteklemiyor); varyant başına kesin eşitlik n_param = 2627·d (128 → 336256, 256 → 672512) şef/yürütücü tarafından metrics.json'dan ZORUNLU denetlenir.",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: bpr-ayarli-d128-kisa, bpr-ayarli-d256-kisa, lightgcn-ayarli-d128-kisa, lightgcn-ayarli-d256-kisa; s2020; seçilen hp (en_iyi.json) + valid_metric=Recall@10 + stopping_step=25 + embedding_size=<d> + epochs=3. Kontrol: embedding_size'ın modele ulaşması (n_param = 2627·d), epoch süresi maliyet kapısı (LightGCN d=256 doğrusal ölçek tavanı 4.0 s × 256/64 = 16 s), köprü, split, arama meta alanları.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "Recall@10 metrik tanımı gereği [0,1]"},
+        {"tur": "min_kosum", "n": 4},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 336256, "ust": 672512, "kaynak": "(944+1683)·d; d=64'te 168128 ölçüldü (tur3/tur4). Aralık dışı → embedding_size uygulanmadı → DUR. Varyant başına kesin eşitlik şef denetimi"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 3},
+        {"tur": "ikincil_aralik", "metrik": "epoch_tren_ort_sn", "alt": 0.01, "ust": 16.0, "kaynak": "H14 maliyet kapısı: LightGCN d=64 ölçülen 3.70–3.97 s/epoch (tur4 lightgcn-ayarli) × doğrusal ölçek 256/64 = ~16 s. Aşılırsa bellek takası/iş parçacığı sorunu şüphesi → aşama 2'ye geçilmez, şef (projeksiyon > 9 sa olabilir)"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 180},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: ease-ayarli + bpr-ayarli (referanslar) + bpr-ayarli-d128/d256 + lightgcn-ayarli-d128/d256 × s2020, s2021; TAM konfig (epochs 300, sabır 25).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 12},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "ALT: Pop referansı − 2 std ≈ 0.10 (hata-analizi §0). ÜST: literatur-cipa §5 mutlak tavan (H07/H10/H11 ile aynı)"},
+        {"tur": "aralik", "varyant": "bpr-ayarli", "alt": 0.2303, "ust": 0.2323, "kaynak": "Determinizm: bpr-ayarli s2020 0.2260 / s2021 0.2365 (tur3 20261010-100413/101534; tur4/tur5 çapraz ref bit-bit aynı), ortalama 0.23125 ± 0.001"},
+        {"tur": "aralik", "varyant": "ease-ayarli", "alt": 0.2444, "ust": 0.2464, "kaynak": "Determinizm: ease-ayarli s2020 0.2398 / s2021 0.2510 (tur5 20261012-143509/143730; k5b-test valid bit-bit aynı), ortalama 0.2454 ± 0.001"},
+        {"tur": "yon_vs", "varyant": "bpr-ayarli-d128", "referans": "bpr-ayarli", "beklenen": "+", "en_az": -0.016, "kaynak": "H14 beklenen aralık Δ ∈ [−0.006, +0.006] (Rendle ve ark. 2022 iALS ML-20M boyut eğrisi üst sınırı; ML-100K ölçek indirimi; sabit wd ile aşırı uyum alt ucu). Alt uç −0.006 − 2-seed gürültü payı 0.010 = −0.016. Daha kötüsü → teşhis (hp–boyut etkileşimi, erken durma)"},
+        {"tur": "yon_vs", "varyant": "bpr-ayarli-d256", "referans": "bpr-ayarli", "beklenen": "+", "en_az": -0.02, "kaynak": "H14 beklenen aralık Δ ∈ [−0.010, +0.009]; alt uç −0.010 − 2-seed gürültü 0.010 = −0.020"},
+        {"tur": "tavan", "varyant": "bpr-ayarli-d128", "referans": "bpr-ayarli", "en_cok": 0.03, "kaynak": "literatur-cipa §5 M2a 'Embedding boyutu (64→128/256)' görülmemiş eşiği > +0.03 (NCF Tablo 2 32→64 +0.004; Rendle 2020 nitel). Aşılırsa KIRMIZI BAYRAK: sızıntı/köprü denetimi"},
+        {"tur": "tavan", "varyant": "bpr-ayarli-d256", "referans": "bpr-ayarli", "en_cok": 0.03, "kaynak": "aynı (M2a)"},
+        {"tur": "aralik", "varyant": "lightgcn-ayarli-d128", "alt": 0.2169, "ust": 0.2629, "kaynak": "Ebeveyn lightgcn-ayarli s2020 0.2301 / s2021 0.2356 (tur4 20261011-131924/133509), ortalama 0.23285. ALT: H14 alt uç −0.006 − 2-seed gürültü 0.010 = −0.016. ÜST: M2a görülmemiş eşiği +0.03 (KIRMIZI BAYRAK)"},
+        {"tur": "aralik", "varyant": "lightgcn-ayarli-d256", "alt": 0.2129, "ust": 0.2629, "kaynak": "Ebeveyn ortalaması 0.23285 (aynı). ALT: −0.010 − 0.010 = −0.020. ÜST: +0.03 (M2a)"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 50.0, "kaynak": "LightGCN d=256 en kötü durum 300 epoch × 16 s ≈ 80 dk; bpr-ayarli 90–116 s (tur3) → ≤ ~46×. 50× üstü = takas/bellek baskısı"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_tren_ort_sn", "alt": 0.01, "ust": 16.0, "kaynak": "aşama 1 maliyet kapısı (tam koşumlarda tekrar)"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 5400},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 672512, "kaynak": "EASE 1, BPR/LightGCN d64 168128, d128 336256, d256 672512"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: aynı 6 varyant × s2022, 2023, 2024 (n=5). Karar: H14 kuralı, leaderboard (eşleştirilmiş; ebeveyn <m>-ayarli, hedef çizgisi ease-ayarli). Yön kuralı bu aşamada YOK; tavanlar M6 gereği tekrarlanır.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 18},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "aralik", "varyant": "bpr-ayarli", "alt": 0.2291, "ust": 0.2311, "kaynak": "Determinizm: bpr-ayarli s2022 0.2240 / s2023 0.2369 / s2024 0.2295, ortalama 0.23013 ± 0.001"},
+        {"tur": "aralik", "varyant": "ease-ayarli", "alt": 0.2386, "ust": 0.2406, "kaynak": "Determinizm: ease-ayarli s2022 0.2318 / s2023 0.2465 / s2024 0.2405 (tur5 20261012-143946/144133/144343), ortalama 0.2396 ± 0.001"},
+        {"tur": "tavan", "varyant": "bpr-ayarli-d128", "referans": "bpr-ayarli", "en_cok": 0.03, "kaynak": "aşama 2 ile aynı (M2a)"},
+        {"tur": "tavan", "varyant": "bpr-ayarli-d256", "referans": "bpr-ayarli", "en_cok": 0.03, "kaynak": "aşama 2 ile aynı (M2a)"},
+        {"tur": "aralik", "varyant": "lightgcn-ayarli-d128", "alt": 0.1, "ust": 0.2618, "kaynak": "Ebeveyn lightgcn-ayarli s2022 0.2237 / s2023 0.2384 / s2024 0.2332 (tur4 20261011-134719/135912/141224), ortalama 0.23177 + M2a +0.03. Alt uç yok (yön kuralı aşama 3'te yok)"},
+        {"tur": "aralik", "varyant": "lightgcn-ayarli-d256", "alt": 0.1, "ust": 0.2618, "kaynak": "aynı"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 50.0, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_tren_ort_sn", "alt": 0.01, "ust": 16.0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 5400},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 672512},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    }
+  }
+}

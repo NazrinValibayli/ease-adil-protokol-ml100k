@@ -1,0 +1,71 @@
+{
+  "_aciklama": "ÖN-KAYIT (şef, 2026-10-10; tur4-sabir'in hiçbir koşumu yokken ve tur2 sonuçlarının leaderboard'una bakılmadan). Amaç: ayarlı eksen protokol v2'deki TEK protokol değişikliğinin (stopping_step 10→25) etkisini hiperparametre aramasından AYIRMAK (tek-değişken zinciri: <model>-varsayilan → -r10 [H04/H05] → -r10-s25 [bu kuyruk] → -ayarli [H07/H10]). Kollar: bpr-varsayilan-r10-s25, lightgcn-varsayilan-r10-s25; tek değişiklik --set stopping_step=25 (valid_metric=Recall@10 ebeveynden). Aşama 1 duman (s2020, epochs=3), aşama 3 tam (s2020–2024). | GÜNCELLEME (şef, 2026-10-10, kuyruk başlamadan; tahlil-tur2.md önerisi): neumf-varsayilan-r10-s25 kolu eklendi (NeuMF de MRR/Recall ile erken duruyor).",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.0,
+          "ust": 1.0,
+          "kaynak": "metrik tanımı"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 3
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "TAM — 5 seed",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 15
+        },
+        {
+          "tur": "aralik",
+          "varyant": "lightgcn-varsayilan-r10-s25",
+          "alt": 0.19,
+          "ust": 0.26,
+          "kaynak": "sonuclar/tahlil-tur1.md: teşhis eğrisinin RecBole durdurma kuralıyla yeniden oynatımı, sabır 25 → s2020/s2021 0.228–0.234; alt sınır seed varyansı payı (tur1 std 0.025), üst sınır H03 görülmemiş mutlak eşiği 0.28'in altında"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "bpr-varsayilan-r10-s25",
+          "alt": 0.195,
+          "ust": 0.235,
+          "kaynak": "K3/tur1 bpr-varsayilan 0.2119±0.0090 (n=5); BPR ~50–70 epochta yakınsıyor, sabır artışının etkisi küçük beklenir (±2 std)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "neumf-varsayilan-r10-s25",
+          "alt": 0.195,
+          "ust": 0.235,
+          "kaynak": "tur2 neumf-varsayilan-r10 0.2117±0.0075 (n=5); sabır artışının etkisi küçük beklenir (±2.5 std)"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 1,
+          "ust": 2700,
+          "kaynak": "LightGCN 300 epoch × ~4 s + pay (tur2 beklentisiyle aynı)"
+        }
+      ]
+    }
+  }
+}

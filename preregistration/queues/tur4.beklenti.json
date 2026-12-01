@@ -1,0 +1,72 @@
+{
+  "_aciklama": "ÖN-KAYIT TASLAĞI (K4 Tur 4 DOĞRULAMA kuyruğu, hipotez-tasarimcisi, 2026-10-10). Tur 1 koşarken yazıldı; hiçbir sonuca bakılmadı. Kapsam yalnız lightgcn-ayarli'nın 5-seed doğrulamasıdır (kart H10); arama kapıları kartta ve scripts/configs/arama/arama_protokolu.json'dadır. Kendi-varsayılan referansı (lightgcn-varsayilan-r10, H05) maliyet nedeniyle (5 × ~15 dk) kuyrukta TEKRARLANMAZ. Bu yüzden: (a) kendi-varsayılan kıyası ve M4 tavanı (+0.05) leaderboard'da H10 öldürme kuralıyla denetlenir; aşama 2'de ayrıca '_sef_eklemesi_gerekli' ile Tur 2 sayılarına dayalı mutlak aralık eklenir. (b) Mekanik kapı için UCUZ çapraz-model referansı bpr-ayarli (~1-3 dk/koşum, deterministik) bu kuyrukta yeniden koşulur ve M3c tavanı (LightGCN − BPR > +0.05) betikle denetlenir. Aşama 1: lightgcn-ayarli-kisa s2020 epochs=3 + seçilen hp. Aşama 2: TAM (epochs 300) s2020-2021. Aşama 3: TAM s2022-2024. 'arama_deneme_sayisi' ve 'arama_seed' için tur3 ile aynı not geçerlidir (yazılmazsa şef secilen_konfig.json'u elle denetler, ZORUNLU). Seçilen konfig varsayılanla birebir aynıysa (lr=1e-3, n_layers=2, reg=1e-5) kuyruk koşulmaz; ayarlı satır = lightgcn-varsayilan-r10.",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: lightgcn-ayarli-kisa; seed 2020; --set epochs=3 + seçilen hp. Kontrol: hp'nin config'e ulaştığı (recbole_config.txt Grep), köprü, split, n_param (n_layers'tan bağımsız 168128), epoch süresi (n_layers=4 için ≤ ~7 s).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "Recall@10 metrik tanımı gereği [0,1]"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 168128},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 3},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 120},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: lightgcn-ayarli + bpr-ayarli (çapraz referans, deterministik tekrar) × seed 2020, 2021; TAM konfig.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 4},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "Pop referansı − 2 std ≈ 0.10 (hata-analizi §0); mutlak tavan 0.30 − 0.02 = 0.28 (türetilmiş)"},
+        {"tur": "yon_vs", "varyant": "lightgcn-ayarli", "referans": "bpr-ayarli", "beklenen": "+", "en_az": -0.015, "kaynak": "H10 tez düzeyi ön-kayıt: ayarlı LightGCN ≥ ayarlı BPR. Çıpa M3c alt sınırı +0.005 (RecBole-GNN ML-1M ayarlı %+4.8) − 2-seed gürültü 0.010 − seed-2019 seçim taşınması payı 0.010. Daha kötüsü: arama kesikliği ya da hp uygulaması teşhisi. Teşhis 'gerçek' derse beklenti kaynakla düzeltilir, gevşetilmez"},
+        {"tur": "tavan", "varyant": "lightgcn-ayarli", "referans": "bpr-ayarli", "en_cok": 0.05, "kaynak": "H10 / literatur-cipa §5 M3c tavanı: LightGCN − BPR > +0.05 (≈ %+24; literatürde LightGCN-vs-MF en büyük göreli kazanç %+21.6, Amazon-Book, SimpleX Tablo 2)"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 60.0, "kaynak": "Bütçe: n_layers=4 seçilirse 300 epoch × ~7 s = 35 dk; bpr-ayarli ~1-3 dk → ≤ ~35-60×. 60× = koşum başına ≤ ~60 dk (kuyruk satır sınırı)"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 3600},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 168128},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: lightgcn-ayarli + bpr-ayarli × seed 2022, 2023, 2024 (n=5). Karar: H10 öldürme kuralı, leaderboard (ebeveyn lightgcn-varsayilan-r10, eşleştirilmiş). Tez analizi (sıralama kararlılığı, Kendall τ) bu kuyruktan sonra yapılır; kart değildir.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 6},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "tavan", "varyant": "lightgcn-ayarli", "referans": "bpr-ayarli", "en_cok": 0.05, "kaynak": "H10 / M3c"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 60.0, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 3600},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 168128, "ust": 168128},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    }
+  },
+  "_sef_eklemesi_gerekli": {
+    "ne_zaman": "Tur 2 ve Tur 3 doğrulaması bittikten SONRA, tur4 kuyruğu başlamadan ÖNCE. Kaynak yalnız tur2/tur3 run_id'leri.",
+    "asama_2_ek_kurallar": [
+      {"tur": "aralik", "varyant": "lightgcn-ayarli", "alt": "M_L2 - 0.013", "ust": "M_L2 + 0.050", "kaynak": "M_L2 = ort(tur2 lightgcn-varsayilan-r10 s2020, s2021). Alt: H10 beklenen alt sınır −0.003 − 2-seed gürültü 0.010. Üst: H10 / M4 tavanı +0.05"},
+      {"tur": "aralik", "varyant": "bpr-ayarli", "alt": "M_BA2 - 0.001", "ust": "M_BA2 + 0.001", "kaynak": "M_BA2 = ort(tur3 bpr-ayarli s2020, s2021); determinizm"}
+    ],
+    "asama_3_ek_kurallar": [
+      {"tur": "aralik", "varyant": "lightgcn-ayarli", "alt": "M_L3 - 0.013", "ust": "M_L3 + 0.050", "kaynak": "M_L3 = ort(tur2 lightgcn-varsayilan-r10 s2022-2024)"},
+      {"tur": "aralik", "varyant": "bpr-ayarli", "alt": "M_BA3 - 0.001", "ust": "M_BA3 + 0.001", "kaynak": "M_BA3 = ort(tur3 bpr-ayarli s2022-2024); determinizm"}
+    ]
+  }
+}

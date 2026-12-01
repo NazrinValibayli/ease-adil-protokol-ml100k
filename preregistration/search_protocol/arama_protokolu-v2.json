@@ -1,0 +1,57 @@
+{
+  "_aciklama": "Ayarlı eksen (Tur 3-4, kartlar H07-H10) arama protokolü. ÖN-KAYIT: 2026-10-10, hiçbir arama denemesi koşulmadan ve Tur 1 sonuçlarına bakılmadan yazıldı (hipotez-tasarimcisi). Bu dosya .hyper uzaylarıyla birlikte protokolün tanımıdır; aramadan sonra değiştirilmez (değişiklik = arama_protokolu-v2.json + gerekçe). Kullanıcı kararı 2026-10-10: hyperopt TPE, 20 deneme/model (BPR dahil), valid Recall@10, RecBole ML-1M aralıkları, arama seed 2019 split'inde, en iyi konfig 2020-2024'te doğrulanır.",
+  "arac": "hyperopt fmin (kurulu sürüm 0.3.0; RecBole 1.2.1'in pinlediği 0.2.5 değil, sürüm kayda yazılır)",
+  "algo": "functools.partial(hyperopt.tpe.suggest, n_startup_jobs=10)",
+  "algo_gerekce": "hyperopt/tpe.py'de _default_n_startup_jobs = 20 (kurulu pakette satır 785). max_evals=20 iken tpe.suggest'in varsayılanı 20 denemenin hepsini rastgele üretir ve TPE hiç devreye girmez. 10 = Optuna TPESampler n_startup_trials varsayılanı (https://optuna.readthedocs.io/en/latest/reference/samplers/generated/optuna.samplers.TPESampler.html); NNI TPE dokümanı da az deneme bütçesinde n_startup_jobs'un düşürülmesini öneriyor. Sonuç: 10 rastgele + 10 TPE önerisi.",
+  "max_evals": 20,
+  "early_stop": "DEVRE DIŞI. Ya fmin(early_stop_fn=None) kullanılır ya da RecBole HyperTuning(early_stop>=1000) verilir.",
+  "early_stop_gerekce": "RecBole 1.2.1 HyperTuning(early_stop=10) → hyperopt.early_stop.no_progress_loss(10). 10 ardışık denemede iyileşme olmazsa arama kesilir ve modeller arası eşit 20 deneme kuralı bozulur. Berling, Svahn & Said 2025 (RecSys, doi:10.1145/3705328.3759321, arXiv:2508.21180) RecBole 1.2.0'da aramaların 10-12 denemede kesildiğini gösterdi.",
+  "gerceklesen_deneme_kurali": "Model başına GERÇEKLEŞEN deneme = 20 olmalı (rc≠0 olan denemeler de sayılır ve ayrıca raporlanır). Benzersiz konfig sayısı da raporlanır: hp.choice tekrar önerebilir; tekrarlar ayrı deneme sayılır ve yeniden koşulur (deterministik olduğu için aynı skoru verir). Farklı sayı → arama geçersiz, İNCELE.",
+  "rstate": "numpy.random.default_rng(2019) (ya da ortam değişkeni HYPEROPT_FMIN_SEED=2019). Arama deterministiktir ve tekrarlanabilir",
+  "amac_fonksiyonu": "ÖZEL amaç fonksiyonu. RecBole quick_start.objective_function KULLANILMAZ: test kümesini değerlendirir (quick_start.py satır 221) ve ray tune.report çağırır (M4 ihlali). Her deneme = scripts/rakip_kos.py alt süreci (--seed 2019, test kilidi kapalı). Kayıp = -valid_recall@10 (metrics.json). Her deneme runs/ altında normal bir koşum dizinidir; config.json'a kuyruk='arama-<model>' ve deneme_no yazılır.",
+  "arama_seed_split": 2019,
+  "arama_seed_on_kosulu": "data/splits/ml-100k_RS811_RO_user_seed2019.json kaydı ve sızıntı denetimi (veri_denetim.py) aramadan ÖNCE yapılır. rakip_kos --split-dogrulama zorunlu. Bu bir veri/protokol ekidir: KULLANICI ONAYI GEREKİR, onay 2026-10-10 kararıyla verildi. Seed 2019 split'i doğrulama seed'leri 2020-2024'ten bağımsızdır, bu yüzden 5-seed doğrulama ortalaması seçim yanlılığı taşımaz.",
+  "sabit_konfig": {
+    "taban": "scripts/configs/varsayilan.yaml (override yok)",
+    "override": {
+      "valid_metric": "Recall@10",
+      "stopping_step": 25
+    },
+    "aranmayanlar": "embedding_size=64 (BPR/LightGCN), mf/mlp_embedding_size=64 (NeuMF), train_neg_sample_args.sample_num=1, train_batch_size=2048, stopping_step=25 (v2; varsayılan 10), eval_step=1. Bunlar Tur 5 ablasyonlarının konusudur"
+  },
+  "arama_epoch_tavani": 200,
+  "arama_epoch_tavani_gerekce": "YALNIZ arama denemelerinde --set epochs=200, bütün eğitilen modellere eşit uygulanır (ItemKNN'de etkisiz). Doğrulama koşumları epochs=300 ile koşar (ebeveyn -r10 kollarıyla aynı, tek-değişken korunur). Maliyet: LightGCN 4.0 s/epoch × ort. ~155 epoch ≈ 10-12 dk/deneme → 20 deneme ≈ 4.0 sa. Tavan 300 olsaydı ≈ 5.4 sa ve kalan 10 sa'lik bütçenin yarısını aşardı. Bedel: yavaş yakınsayan (düşük lr) denemeler 200'de kesilir ve kötümser skor alır. Her denemede 'kesik' bayrağı (epoch_sayisi=200 VE best_epoch≥190) kaydedilir; bir modelin denemelerinin >%50'si kesikse makalede 'arama kesik' sınırlılığı yazılır (öldürme değil). Koşullu düşürme kuralı: bkz. maliyet_kapisi.",
+  "paralellik": "Aramalar model içinde SERİdir (TPE sıralı). Paralellik modeller arasında kurulur: 2 slot, torch iş parçacığı sayısı DEĞİŞTİRİLMEZ (bit-bit determinizm). Önerilen yerleşim: Slot A = LightGCN araması (H10) Tur 3 başında başlar, ardından H10 doğrulaması gelir. Slot B = arama hattı dumanı → ItemKNN araması (H08) → BPR araması (H07) → NeuMF araması (H09) → Tur 3 doğrulama kuyruğu. Aramalar Tur 2 sonucundan bağımsızdır; Tur 2'den yalnız ebeveyn koşumları ve κ ölçümü gelir.",
+  "maliyet_kapisi": "Tur 2 bitince, HİÇBİR arama denemesi başlamadan önce: κ = H05 epoch süresi (paralel) / 4.0 s ölçülür; projeksiyon P = Σ(arama + doğrulama) seri tahmini × κ / 2 (2 slot). P(Tur3+Tur4) > 6.5 sa ise arama_epoch_tavani TÜM modellerde 200→150 yapılır (arama_protokolu-v2.json, gerekçe = ölçülen κ; sonuç verisi değil). Hâlâ > 7.5 sa ise max_evals DÜŞÜRÜLMEZ (kullanıcı kararı 20); Tur 5-7 kapsamı daraltılır ve şef kaydeder. LightGCN'in deneme sayısı tek başına hiçbir koşulda azaltılmaz (M3 eşit bütçe).",
+  "secim_kurali": "Seçilen konfig = 20 denemenin seed-2019 valid_recall@10 argmax'ı. Eşitlikte küçük deneme_no seçilir. Varsayılan konfig aramaya zorla eklenmez; varsayılan değerler uzayın içindedir. Seçilen konfig varsayılanla birebir aynıysa doğrulama koşulmaz; ayarlı satır = <model>-varsayilan-r10 koşumları olur ve bu açıkça raporlanır.",
+  "kayit": "Her model için varyantlar/<model>-ayarli/secilen_konfig.json: {gerceklesen_deneme, benzersiz_konfig, kesik_deneme, en_iyi_deneme_no, secilen_hp, s2019_valid_recall@10, deneme_listesi[run_id, hp, skor, epoch_sayisi, sure]}, ayrıca hyperopt/RecBole/torch sürümleri. Doğrulama koşumları --set ile secilen_hp'yi alır.",
+  "uzaylar": {
+    "BPR": {
+      "dosya": "bpr.hyper",
+      "boyut": 2,
+      "varsayilan_icinde": "lr=1e-3, weight_decay=0.0",
+      "kaynak": "lr: RecBole ML-1M ızgarası {5e-5..7e-3} (asset/hyper_tune_configs/general/ml-1m_general.md, literatur-cipa §2.4) → ortak loguniform aralık [1e-4, 1e-2]. weight_decay: RecBole BPR'ın kendi düzenlileştirme düğmesi yok; LightGCN reg_weight ızgarasının on'luk basamakları 1e-5..1e-3 + 0 (BPR varsayılanı) alındı; Rendle 2019/2020 MF ayarında düzenlileştirmeyi belirleyici buluyor (YOL-HARITASI önerisi b; şef yetkisiyle seçildi)"
+    },
+    "ItemKNN": {
+      "dosya": "itemknn.hyper",
+      "boyut": 2,
+      "kombinasyon": 35,
+      "varsayilan_icinde": "k=100, shrink=0.0",
+      "kaynak": "RecBole ML-1M resmî ızgarası birebir: k∈{10,50,100,200,250,300,400}, shrink∈{0,0.1,0.5,1,2}"
+    },
+    "NeuMF": {
+      "dosya": "neumf.hyper",
+      "boyut": 3,
+      "varsayilan_icinde": "lr=1e-3, dropout=0.1, mlp=[128,64]",
+      "kaynak": "lr: ortak aralık [1e-4,1e-2]. RecBole ML-1M ızgarasının 1e-4 ve 1e-3 noktalarını ve RecBole-GNN ML-1M en iyisini (1e-4) kapsar. Izgaranın 5e-7..1e-5 noktaları DIŞARIDA: ortak aralık ilkesi ve 200 epoch tavanında yakınsamazlar; makalede beyan edilir. dropout: RecBole ML-1M ızgarası {0,0.1,0.3}. mlp_hidden_size: {RecBole varsayılanı [128,64], RecBole ML-1M ızgarası [64,32,16], RecBole-GNN ML-1M en iyisi [32,16,8]}"
+    },
+    "LightGCN": {
+      "dosya": "lightgcn.hyper",
+      "boyut": 3,
+      "varsayilan_icinde": "lr=1e-3, n_layers=2, reg_weight=1e-5",
+      "kaynak": "lr: ortak aralık [1e-4,1e-2]; RecBole ML-1M ızgarasını {5e-4,1e-3,2e-3} ve RecBole-GNN en iyisini (2e-3) kapsar. n_layers {1,2,3,4} ve reg_weight {1e-5,1e-4,1e-3,1e-2}: RecBole ML-1M ızgarası birebir; LightGCN Tablo 3 K=1..4"
+    }
+  },
+  "adalet_beyani": "Ortak boyutlar aynı aralıkta: learning_rate loguniform[1e-4, 1e-2] (ln -9.210340..-4.605170) BPR/NeuMF/LightGCN'de aynı; embedding 64 hepsinde sabit. Düzenlileştirme boyutu her modelde var ama parametre modele özgü: BPR weight_decay, NeuMF dropout_prob, LightGCN reg_weight; ItemKNN için shrink bu rolü görüyor. Boyut sayısı BPR 2, ItemKNN 2, NeuMF 3, LightGCN 3. Eşit olan deneme sayısıdır, CPU süresi eşit değildir (LightGCN aramasının maliyeti BPR'ınkinin ~9 katı); makalede tablo olarak verilir. Bilinen asimetri: ItemKNN uzayı 35 noktalı ayrık bir uzay, 20 deneme bunun ≤%57'sini görebilir; BPR'ın sürekli lr'si ve 4 wd değeri 20 denemeyle iyi örneklenir.",
+  "_v2": "v2 (2026-10-10, şef, kullanıcı yetkisiyle; HİÇBİR ayarlı-eksen arama denemesi koşulmadan): sabit_konfig.override'a stopping_step=25 eklendi, TÜM modellerde eşit (arama denemeleri + 5-seed doğrulama). Gerekçe: sonuclar/teshis-lightgcn-erken-durma.md ve sonuclar/tahlil-tur1.md — sabır=10 LightGCN'i geçici platoda kesiyor (best_epoch ile R@10 ρ=1.00; teşhis eğrisinin RecBole kuralıyla yeniden oynatımında sabır 25 iki seed'i de 0.228–0.234'e taşıyor). Varsayılan eksen DEĞİŞMEZ (saf varsayılan, sabır 10). Tek-değişken zincirini korumak için sabır etkisi ayrı kollarla ölçülür: <model>-varsayilan-r10-s25 (BPR, LightGCN; tur4-sabir kuyruğu)."
+}

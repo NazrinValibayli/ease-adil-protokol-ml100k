@@ -1,0 +1,16 @@
+{
+  "_aciklama": "TEŞHİS (İNCELE) — tur1 aşama-2 İHLALİ: lightgcn-varsayilan R@10 BPR'ın 0.032 altında. Hipotez: varsayılan durdurma (valid_metric MRR@10, stopping_step=10) LightGCN'i R@10 tepesinden önce kesiyor (s2020 epoch 26'da durdu, loss hâlâ düşüyordu; s2021 ~95 epoch koştu, 0.2009). Test: TEK değişiklik stopping_step 10→300 (epochs 300 varsayılan), valid_metric MRR@10 aynı; epoch-başı R@10 eğrisi progress.jsonl'dan okunur. Koşumdan ÖNCE yazıldı (şef, 2026-10-10).",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "3": {
+      "aciklama": "Teşhis: 2 seed, erken durdurma fiilen kapalı",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "min_kosum", "n": 2},
+        {"tur": "aralik", "alt": 0.05, "ust": 0.28, "kaynak": "R@10 şans üstü taban; üst sınır H03 'görülmemiş' mutlak eşiği 0.28"}
+      ]
+    }
+  }
+}

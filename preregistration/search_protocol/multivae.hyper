@@ -1,0 +1,4 @@
+learning_rate loguniform -9.210340,-4.605170
+dropout_prob choice [0.1,0.3,0.5]
+anneal_cap choice [0.0,0.02,0.2]
+mlp_hidden_size choice ['[600]','[200]','[600,200]']

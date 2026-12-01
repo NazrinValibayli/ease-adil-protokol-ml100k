@@ -1,0 +1,64 @@
+{
+  "_aciklama": "ÖN-KAYIT (K4 Tur 5, H11 ayarlı eksen DOĞRULAMA kuyruğu, deney-yurutucu, 2026-10-12). arama-ease koşulmadan ve tur5 kuyruğundan HİÇBİR koşum yokken yazıldı. Yalnız foreground dumanlar vardı: s2020 λ=250 0.2389, λ=500 0.2386; arama hattı dumanı 2 deneme, duman:true, bütçeye sayılmaz. Bu dosya koşumdan sonra değiştirilmez; düzeltme gerekirse tur5-v2 açılır. Kart hipotezler/H11.md. Kol: ease-ayarli = rakip_kos --model EASE --config varsayilan.yaml --params-json <arama-ease en_iyi.json> --set valid_metric=Recall@10 --set stopping_step=25 --set epochs=300. Ebeveyn ve çapraz referans: bpr-ayarli, tur3/tur4 komutuyla birebir aynı; bit-bit tekrar beklenir. Satırları kuyruk_uret.py tur5 üretir, yalnız arama-ease rc=0 + en_iyi.json (duman değil, gerçekleşen 20) varsa. Karar H11 öldürme kuralıyla leaderboard'dan verilir: eşleştirilmiş n=5, Δ ≥ +0.008 VE ham p < 0.05. Bu dosya karar vermez, yalnız mekanik ve 'beklendiği gibi mi' kapısıdır.",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: ease-ayarli-kisa, s2020, seçilen λ (en_iyi.json) + ayarlı eksen override'ları, --set epochs=3 (etkisiz). Kontrol: λ'nın recbole_config.txt'e ulaşması (şef Grep), TraditionalTrainer (epoch_sayisi=1, best_epoch=0), köprü, split, arama meta alanları.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 1.0, "kaynak": "Recall@10 metrik tanımı gereği [0,1]"},
+        {"tur": "min_kosum", "n": 1},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "best_epoch", "alt": 0, "ust": 0},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 120},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: ease-ayarli + bpr-ayarli × s2020, s2021, TAM konfig.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 4},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "ALT: Pop referansı − 2 std ≈ 0.10 (hata-analizi §0). ÜST: H11 'Mutlak valid R@10 > 0.28 → İNCELE'"},
+        {"tur": "aralik", "varyant": "bpr-ayarli", "alt": 0.2303, "ust": 0.2323, "kaynak": "Determinizm: bpr-ayarli s2020 0.2260 / s2021 0.2365 (tur3 20261010-100413/101534 = tur4 çapraz ref, bit-bit aynı), ortalama 0.23125 ± 0.001"},
+        {"tur": "yon_vs", "varyant": "ease-ayarli", "referans": "bpr-ayarli", "beklenen": "+", "en_az": -0.015, "kaynak": "H11 beklenen aralık Δ ∈ [−0.005, +0.040] (merkez +0.015; Anelli 2022, Berling 2025, Milogradskii 2024 dört yolu). Alt uç −0.005 − 2-seed gürültü payı 0.010 = −0.015. Daha kötüsü → teşhis (λ uygulanmadı mı, s2019 seçiminin taşınması, uç λ)"},
+        {"tur": "tavan", "varyant": "ease-ayarli", "referans": "bpr-ayarli", "en_cok": 0.06, "kaynak": "H11 'Δ R@10 > +0.060 → KIRMIZI BAYRAK' (Anelli 2022 EASE/BPRMF %+16.9 × 1.5 × 0.2306 ≈ +0.058). Tetiklenirse sızıntı denetimi: inter_matrix yalnız train mi, full_sort_predict geçmiş maskesi"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 3.0, "kaynak": "Ölçülen: EASE duman 11–41 s, bpr-ayarli 64–116 s (tur3/tur4) → oran < 1. 3× = ters alma ölçek hatası yakalayıcı"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 168128, "kaynak": "EASE 1, BPR 168128"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: ease-ayarli + bpr-ayarli × s2022, 2023, 2024 (n=5). Karar: H11 öldürme kuralı, leaderboard (eşleştirilmiş, ebeveyn bpr-ayarli). Yön kuralı bu aşamada YOK; tavanlar M6 gereği tekrarlanır.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "farkli_seedler_farkli"},
+        {"tur": "kollar_farkli"},
+        {"tur": "min_kosum", "n": 6},
+        {"tur": "aralik", "alt": 0.1, "ust": 0.28, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "aralik", "varyant": "bpr-ayarli", "alt": 0.2291, "ust": 0.2311, "kaynak": "Determinizm: bpr-ayarli s2022 0.2240 / s2023 0.2369 / s2024 0.2295, ortalama 0.23013 ± 0.001"},
+        {"tur": "tavan", "varyant": "ease-ayarli", "referans": "bpr-ayarli", "en_cok": 0.06, "kaynak": "aşama 2 ile aynı (H11 kırmızı bayrak)"},
+        {"tur": "sure_orani", "referans": "bpr-ayarli", "en_cok": 3.0, "kaynak": "aşama 2 ile aynı"},
+        {"tur": "ikincil_aralik", "metrik": "egitim_sure_sn", "alt": 0.01, "ust": 1800},
+        {"tur": "ikincil_aralik", "metrik": "split_eslesti", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "kopru_tutarli", "alt": 1, "ust": 1},
+        {"tur": "ikincil_aralik", "metrik": "n_param", "alt": 1, "ust": 168128},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sayisi", "alt": 1, "ust": 300},
+        {"tur": "ikincil_aralik", "metrik": "arama_deneme_sayisi", "alt": 20, "ust": 20},
+        {"tur": "ikincil_aralik", "metrik": "arama_seed", "alt": 2019, "ust": 2019}
+      ]
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "_aciklama": "ÖN-KAYIT TASLAĞI (K4 Tur 1, hipotez-tasarimcisi, 2026-10-10): kuyruk 'tur1' başlatılmadan ve H01-H03 kollarından HİÇBİR koşum yapılmadan ÖNCE yazıldı; koşum sonrası değiştirilmez (düzeltme = tur1-v2 + yeni beklenti). Kartlar: hipotezler/H01.md (itemknn-varsayilan), H02.md (neumf-varsayilan), H03.md (lightgcn-varsayilan). Referans kol bpr-varsayilan bu kuyrukta deterministik olarak yeniden koşulur (beklenti_kontrol.py yalnız aynı kuyruk+aşamadaki koşumları görür; CPU'da reproducibility=True ile bit-bit tekrar K3'te doğrulandı: fg-onucus-bpr-varsayilan_s2020 = bpr-varsayilan-kisa_s2020 = 0.181). Aşama 1: '-kisa' adlı kollar, seed 2020, --set epochs=3. Aşama 2: TAM konfig (varsayilan.yaml, override yok), seed 2020 ve 2021, kesin varyant adlarıyla. Aşama 3: TAM konfig, seed 2022-2024. n=5 için iki aşama birlikte sayılır; aynı (varyant, seed) çifti tekrar koşulmaz. Kural türleri beklenti_kontrol.py'nin desteklediklerinden. yon_vs kurallarında 'kaynak' alanı betik tarafından okunmaz, yalnız ön-kayıt belgesidir. NeuMF için '+' yön kuralı YOKTUR (H02: beklenen yön <= BPR).",
+  "metrik": "valid_recall@10",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN: itemknn-varsayilan-kisa, neumf-varsayilan-kisa, lightgcn-varsayilan-kisa; seed 2020; --set epochs=3 (ItemKNN için etkisiz). Kontrol edilenler: kod yolu (TraditionalTrainer / predict tabanlı full-sort / full_sort_predict), split kaydıyla eşleşme, köprü tutarlılığı ve epoch süresi (bütçe projeksiyonu).",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.0,
+          "ust": 1.0,
+          "kaynak": "Recall@10 metrik tanımı gereği [0,1]"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 3
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 3
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 120
+        }
+      ],
+      "_not": "n_param analitik değerleri: ItemKNN 1 (fake_loss), LightGCN 168128 ((944+1683)x64), NeuMF 361153 (2627x128 + 16512 + 8256 + 129). egitim_sure_sn üst sınırı 120 s / 3 epoch, yani 40 s/epoch. 300 epoch'luk tek koşum 3.3 sa eder; bu bütçe kırılma noktasıdır (H02/H03 maliyet kuralları daha sıkıdır ve şef duman sonrası projeksiyonu kartlarla kıyaslar)."
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ: dört kol (itemknn-varsayilan, bpr-varsayilan, lightgcn-varsayilan, neumf-varsayilan) × seed 2020, 2021, TAM konfig. Mekanik kontroller + 'beklendiği gibi mi' (yön/tavan, literatür kaynaklı) + determinizm.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 8
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.1,
+          "ust": 0.28,
+          "kaynak": "ALT: Pop referansı valid R@10 0.1153 ± 0.0057 (hata-analizi §0, kişiselleştirmesiz) − 2 std ≈ 0.104 → 0.10. Öğrenen bir modelin Pop'un altına düşmesi teşhis gerektirir (Dacrema 2019 bunun gerçek de olabileceğini gösterir; teşhis 'gerçek' derse beklenti kaynakla düzeltilir, gevşetilmez). ÜST: literatur-cipa §5 mutlak test tavanı 0.30 − resmî koşumlardaki valid/test farkının alt ucu 0.020 (§6.7) = 0.28 (türetilmiş)."
+        },
+        {
+          "tur": "aralik",
+          "varyant": "bpr-varsayilan",
+          "alt": 0.2126,
+          "ust": 0.2146,
+          "kaynak": "Determinizm: K3 koşumları 20261010-000058_bpr-varsayilan_s2020 = 0.2085 ve 20261010-000144_bpr-varsayilan_s2021 = 0.2187, ortalama 0.2136 ± 0.001. Aynı konfig ve seed, CPU, reproducibility=True; K3'te bit-bit tekrar gözlendi. Dışarı çıkış = ortam/sürüm kayması → bu kuyruğun bütün Δ'ları şüpheli olur"
+        },
+        {
+          "tur": "yon_vs",
+          "varyant": "itemknn-varsayilan",
+          "referans": "bpr-varsayilan",
+          "beklenen": "+",
+          "en_az": -0.02,
+          "kaynak": "H01: çıpa M3a alt sınırı −0.010 (literatur-cipa §5) − 2-seed gürültü payı 0.010 (seed std ≈0.009 → SE(n=2) ≈ 0.0064, ~1.5 SE; hata-analizi §4) = −0.020. Daha kötüsü: konfig/değerlendirme yolu teşhisi"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "itemknn-varsayilan",
+          "referans": "bpr-varsayilan",
+          "en_cok": 0.06,
+          "kaynak": "H01 / literatur-cipa §5 M3a tavanı: ItemKNN−BPR > +0.06 (Anelli 2022 ML-1M ayarlı nDCG@10 farkı ≈ %+6, Recall ≈ %−2; anekdotal ML-100K +0.04 × 1.5)"
+        },
+        {
+          "tur": "yon_vs",
+          "varyant": "neumf-varsayilan",
+          "referans": "bpr-varsayilan",
+          "beklenen": "-",
+          "en_az": -0.02,
+          "kaynak": "H02: '+' yön kuralı YOK. Bu kural yalnız üst sınır koyar: yönlü fark ≤ +0.02 (betik: fark <= -en_az). Kaynak: çıpa M3b üst sınırı +0.010 (RecBole-GNN ML-1M NeuMF−BPR %−7.0; Rendle 2020 MF > NeuMF) + 2-seed gürültü payı 0.010. Aşım: literatür yönüyle çelişki → full-sort predict yolu ve negatif örnekleme teşhisi"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "neumf-varsayilan",
+          "referans": "bpr-varsayilan",
+          "en_cok": 0.04,
+          "kaynak": "H02 / literatur-cipa §5 M3b tavanı: NeuMF−BPR > +0.04"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "bpr-varsayilan",
+          "en_cok": 40.0,
+          "kaynak": "Bütçe: bpr-varsayilan koşumu ≈50 s (K3) → 20× ≈ 17 dk/koşum; 5 seed × 2 pahalı kol ≈ 2.8 sa, Tur 1 üst sınırı 1.6 sa'yı aşar → durup bütçe sorusu | ŞEF DÜZELTMESİ 2026-10-10 (koşumdan ÖNCE, tur1 koşumu 0): duman ölçümü LightGCN 4.0 s/epoch vs BPR 0.5 s/epoch (8×) ve beklenen epoch ~200 vs BPR ~70 → ~23×; 20× mekanik yanlış ihlal üretir. Kullanıcı yetkisiyle H03 bütçesi 1.0→1.7 sa onaylandı (Tur 1 sınırı 1.6 sa ±, genel 12 sa içinde). 40× = koşum başına ≤~33 dk = kuyruk zaman sınırı 35 dk ile tutarlı."
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 1800
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 300
+        },
+        {
+          "tur": "aralik",
+          "varyant": "lightgcn-varsayilan",
+          "alt": 0.14,
+          "ust": 0.24,
+          "kaynak": "sonuclar/teshis-lightgcn-erken-durma.md: varsayılan durdurma LightGCN'i epoch 14–95'te kesiyor (0.163 / 0.201); üst sınır uzun eğitim eğrisinin ~200 epoch değeri"
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "TAM: dört kol × seed 2022, 2023, 2024 (aşama 2 ile birlikte n=5). Kuyruk.py son aşamadan sonra kapı koşmaz; şef `beklenti_kontrol.py --kuyruk tur1 --asama 3`'ü elle koşar. Yön kuralları bu aşamada YOK: karar, kartların öldürme kuralıyla leaderboard'dan (n=5, eşleştirilmiş) verilir. Tavanlar M6 gereği tekrarlanır.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 12
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.1,
+          "ust": 0.28,
+          "kaynak": "aşama 2 ile aynı (Pop referansı − 2 std; mutlak tavan 0.30 − 0.02, türetilmiş)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "bpr-varsayilan",
+          "alt": 0.2097,
+          "ust": 0.2117,
+          "kaynak": "Determinizm: K3 koşumları s2022 0.1987 (20261010-000238), s2023 0.2215 (-000311), s2024 0.2119 (-000419), ortalama 0.2107 ± 0.001"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "itemknn-varsayilan",
+          "referans": "bpr-varsayilan",
+          "en_cok": 0.06,
+          "kaynak": "H01 / literatur-cipa §5 M3a"
+        },
+        {
+          "tur": "tavan",
+          "varyant": "neumf-varsayilan",
+          "referans": "bpr-varsayilan",
+          "en_cok": 0.04,
+          "kaynak": "H02 / literatur-cipa §5 M3b"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "bpr-varsayilan",
+          "en_cok": 40.0,
+          "kaynak": "aşama 2 ile aynı (bütçe) | ŞEF DÜZELTMESİ 2026-10-10 (koşumdan ÖNCE, tur1 koşumu 0): duman ölçümü LightGCN 4.0 s/epoch vs BPR 0.5 s/epoch (8×) ve beklenen epoch ~200 vs BPR ~70 → ~23×; 20× mekanik yanlış ihlal üretir. Kullanıcı yetkisiyle H03 bütçesi 1.0→1.7 sa onaylandı (Tur 1 sınırı 1.6 sa ±, genel 12 sa içinde). 40× = koşum başına ≤~33 dk = kuyruk zaman sınırı 35 dk ile tutarlı."
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "egitim_sure_sn",
+          "alt": 0.01,
+          "ust": 1800
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "split_eslesti",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "kopru_tutarli",
+          "alt": 1,
+          "ust": 1
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "n_param",
+          "alt": 1,
+          "ust": 361153
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sayisi",
+          "alt": 1,
+          "ust": 300
+        }
+      ]
+    }
+  },
+  "_sef_notu": "sure_orani 20→40 (koşumdan önce, ölçüm kaynaklı) — bkz. kural kaynağı ve orkestrasyon_durumu.md",
+  "_v2_notu": "tur1.beklenti.json'dan türetildi (2026-10-10, şef): YALNIZ lightgcn-varsayilan yön/tavan kuralları teşhise dayalı aralık kuralıyla değiştirildi; diğer kurallar birebir. Gerekçe: sonuclar/teshis-lightgcn-erken-durma.md"
+}
