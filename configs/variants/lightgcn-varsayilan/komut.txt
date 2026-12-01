@@ -1,0 +1,4 @@
+# Kayıt amaçlı (kuyruk tur1 satırları bunun aynısı; {RUN_DIR} kosum.py tarafından doldurulur)
+python src/rakip_kos.py --model LightGCN --config varsayilan.yaml --seed <S> --run-dir {RUN_DIR}
+# duman (aşama 1, varyant lightgcn-varsayilan-kisa, seed 2020):
+python src/rakip_kos.py --model LightGCN --config varsayilan.yaml --seed 2020 --run-dir {RUN_DIR} --set epochs=3

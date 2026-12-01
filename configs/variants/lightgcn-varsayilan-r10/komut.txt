@@ -1,0 +1,4 @@
+# Kayıt amaçlı (kuyruk tur2 satırları scripts/kuyruk_uret.py ile bunun aynısı üretilir; {RUN_DIR} kosum.py doldurur)
+python src/rakip_kos.py --model LightGCN --config varsayilan.yaml --seed <S> --run-dir {RUN_DIR} --set valid_metric=Recall@10
+# duman (aşama 1, varyant lightgcn-varsayilan-r10-kisa, seed 2020):
+python src/rakip_kos.py --model LightGCN --config varsayilan.yaml --seed 2020 --run-dir {RUN_DIR} --set valid_metric=Recall@10 --set epochs=3

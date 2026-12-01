@@ -1,0 +1,323 @@
+{
+  "model": "EASE",
+  "parametreler": {
+    "reg_weight": 309.3905535355733
+  },
+  "varsayilan_parametreler": {
+    "reg_weight": 250.0
+  },
+  "varsayilan_ile_ayni": false,
+  "gerceklesen_deneme": 20,
+  "max_evals": 20,
+  "benzersiz_konfig": 20,
+  "kesik_deneme": 0,
+  "basarisiz_deneme": 0,
+  "en_iyi_deneme_no": 2,
+  "s2019_valid_recall@10": 0.2572,
+  "arama_seed": 2019,
+  "arama_run_id": "20261012-143314_arama-ease_s2019",
+  "duman": false,
+  "durma_nedeni": null,
+  "butce_asildi": false,
+  "toplam_uyari_sa": null,
+  "devam_kaynagi": null,
+  "devam_onbellek_deneme": 0,
+  "sabit_override": {
+    "valid_metric": "Recall@10",
+    "stopping_step": 25,
+    "epochs": 200
+  },
+  "epoch_tavani": 200,
+  "n_startup_jobs": 10,
+  "rstate": "numpy.random.default_rng(2019)",
+  "early_stop_fn": null,
+  "protokol": "preregistration/search_protocol/arama_protokolu-v3.json",
+  "protokol_sha256": "95a51a004c0f9124",
+  "uzay": "preregistration/search_protocol/ease.hyper",
+  "uzay_sha256": "76e922b9475da460",
+  "uzay_tanimi": [
+    {
+      "ad": "reg_weight",
+      "tur": "loguniform",
+      "deger": "0.000000,9.210340"
+    }
+  ],
+  "split": {
+    "kayit": "ml-100k_RS811_RO_user_seed2019.json",
+    "yeni": false
+  },
+  "arama_sure_sn": 97.0,
+  "surumler": {
+    "hyperopt": "0.3.0",
+    "recbole": "1.2.1",
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "python": "3.11.17"
+  },
+  "deneme_listesi": [
+    {
+      "deneme_no": 1,
+      "hp": {
+        "reg_weight": 5940.870771676979
+      },
+      "valid_recall@10": 0.2186,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.1,
+      "hata": null,
+      "dizin": "denemeler/d01"
+    },
+    {
+      "deneme_no": 2,
+      "hp": {
+        "reg_weight": 309.3905535355733
+      },
+      "valid_recall@10": 0.2572,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.3,
+      "hata": null,
+      "dizin": "denemeler/d02"
+    },
+    {
+      "deneme_no": 3,
+      "hp": {
+        "reg_weight": 14.699682614486557
+      },
+      "valid_recall@10": 0.2114,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.3,
+      "hata": null,
+      "dizin": "denemeler/d03"
+    },
+    {
+      "deneme_no": 4,
+      "hp": {
+        "reg_weight": 6.970464881541367
+      },
+      "valid_recall@10": 0.2016,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.2,
+      "hata": null,
+      "dizin": "denemeler/d04"
+    },
+    {
+      "deneme_no": 5,
+      "hp": {
+        "reg_weight": 7690.640536754508
+      },
+      "valid_recall@10": 0.2137,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.4,
+      "hata": null,
+      "dizin": "denemeler/d05"
+    },
+    {
+      "deneme_no": 6,
+      "hp": {
+        "reg_weight": 95.19637110381638
+      },
+      "valid_recall@10": 0.2437,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.4,
+      "hata": null,
+      "dizin": "denemeler/d06"
+    },
+    {
+      "deneme_no": 7,
+      "hp": {
+        "reg_weight": 301.6697870061004
+      },
+      "valid_recall@10": 0.2566,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.3,
+      "hata": null,
+      "dizin": "denemeler/d07"
+    },
+    {
+      "deneme_no": 8,
+      "hp": {
+        "reg_weight": 44.390003647464994
+      },
+      "valid_recall@10": 0.2314,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.1,
+      "hata": null,
+      "dizin": "denemeler/d08"
+    },
+    {
+      "deneme_no": 9,
+      "hp": {
+        "reg_weight": 4149.342309639209
+      },
+      "valid_recall@10": 0.226,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.6,
+      "hata": null,
+      "dizin": "denemeler/d09"
+    },
+    {
+      "deneme_no": 10,
+      "hp": {
+        "reg_weight": 1.4121300938030283
+      },
+      "valid_recall@10": 0.1688,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.2,
+      "hata": null,
+      "dizin": "denemeler/d10"
+    },
+    {
+      "deneme_no": 11,
+      "hp": {
+        "reg_weight": 635.4586284644719
+      },
+      "valid_recall@10": 0.2494,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.2,
+      "hata": null,
+      "dizin": "denemeler/d11"
+    },
+    {
+      "deneme_no": 12,
+      "hp": {
+        "reg_weight": 641.925971453263
+      },
+      "valid_recall@10": 0.2494,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.3,
+      "hata": null,
+      "dizin": "denemeler/d12"
+    },
+    {
+      "deneme_no": 13,
+      "hp": {
+        "reg_weight": 2.95249025239382
+      },
+      "valid_recall@10": 0.1831,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.0,
+      "hata": null,
+      "dizin": "denemeler/d13"
+    },
+    {
+      "deneme_no": 14,
+      "hp": {
+        "reg_weight": 1710.1532613625618
+      },
+      "valid_recall@10": 0.2398,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.3,
+      "hata": null,
+      "dizin": "denemeler/d14"
+    },
+    {
+      "deneme_no": 15,
+      "hp": {
+        "reg_weight": 28.858282882105406
+      },
+      "valid_recall@10": 0.2223,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.0,
+      "hata": null,
+      "dizin": "denemeler/d15"
+    },
+    {
+      "deneme_no": 16,
+      "hp": {
+        "reg_weight": 154.22939550796414
+      },
+      "valid_recall@10": 0.2516,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.1,
+      "hata": null,
+      "dizin": "denemeler/d16"
+    },
+    {
+      "deneme_no": 17,
+      "hp": {
+        "reg_weight": 1.0940743089374532
+      },
+      "valid_recall@10": 0.1628,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.4,
+      "hata": null,
+      "dizin": "denemeler/d17"
+    },
+    {
+      "deneme_no": 18,
+      "hp": {
+        "reg_weight": 303.01637606390057
+      },
+      "valid_recall@10": 0.2567,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.3,
+      "hata": null,
+      "dizin": "denemeler/d18"
+    },
+    {
+      "deneme_no": 19,
+      "hp": {
+        "reg_weight": 1578.7526625572314
+      },
+      "valid_recall@10": 0.2404,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.1,
+      "hata": null,
+      "dizin": "denemeler/d19"
+    },
+    {
+      "deneme_no": 20,
+      "hp": {
+        "reg_weight": 191.39328175904933
+      },
+      "valid_recall@10": 0.2541,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.5,
+      "hata": null,
+      "dizin": "denemeler/d20"
+    }
+  ],
+  "_kaynak": {
+    "run_id": "20261012-143314_arama-ease_s2019",
+    "dosya": "runs/20261012-143314_arama-ease_s2019/en_iyi.json"
+  }
+}

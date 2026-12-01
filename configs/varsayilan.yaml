@@ -1,0 +1,10 @@
+# varsayilan.yaml — varsayilan eksen (varyant `bpr-varsayilan`; K4'te ItemKNN/NeuMF/LightGCN ayni dosyayla)
+# SAF RecBole 1.2.1 varsayilani: overall.yaml + properties/model/<Model>.yaml + properties/dataset/ml-100k.yaml.
+# HICBIR hiperparametre override YOK (epochs 300, train_batch_size 2048, lr 0.001, valid_metric MRR@10,
+# eval_args RS 8:1:1 RO user full, load_col inter: [user_id,item_id,rating,timestamp]).
+# data_path yazilmadi: RecBole 1.2.1 ml-100k icin data_path'i yok sayar ve paket ici dataset_example'i okur
+# (data/data_manifest.md "Kaynak").
+
+# --- Yalniz yol/arayuz (sonuca etkisiz) ---
+checkpoint_dir: '{RUN_DIR}/saved'
+show_progress: False

@@ -1,0 +1,24 @@
+# replikasyon.yaml — varyant `baseline` (replikasyon kapisinin baktigi varyant)
+# Kaynak: RecBole 1.2.1 Quick Start "General Recommendation" test.yaml, BIREBIR
+#   https://raw.githubusercontent.com/RUCAIBox/RecBole/v1.2.1/docs/source/get_started/started/general.rst
+#   (notlar/literatur-cipa.md §2.1). Asagidaki 13 satir sayfadakiyle ayni; seed yazilmamis -> overall.yaml 2020.
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+load_col:
+    inter: [user_id, item_id]
+embedding_size: 64
+epochs: 500
+train_batch_size: 4096
+eval_batch_size: 4096
+train_neg_sample_args: {distribution: uniform, sample_num: 1, alpha: 1.0, dynamic: False, candidate_num: 0}
+eval_args: {group_by: user, order: RO, split: {'RS': [0.8,0.1,0.1]}, mode: full}
+metrics: ['Recall', 'MRR', 'NDCG', 'Hit', 'Precision']
+topk: 10
+valid_metric: MRR@10
+metric_decimal_place: 4
+
+# --- Yalniz yol/arayuz (sonuca etkisiz; rakip/KURULUM.md "Protokol farklari") ---
+# {RUN_DIR} rakip_kos.py tarafindan kosum klasorunun mutlak yoluna cevrilir; cozulmus kopya
+# {RUN_DIR}/config_cozulmus.yaml. RecBole log/ ve log_tensorboard/ cwd=RUN_DIR oldugu icin RUN_DIR'e duser.
+checkpoint_dir: '{RUN_DIR}/saved'
+show_progress: False

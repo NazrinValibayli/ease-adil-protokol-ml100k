@@ -1,0 +1,11 @@
+# itemknn-ayarli (kart: hipotezler/H08.md)
+
+**Ebeveynden farkı (tek cümle):** `itemknn-varsayilan (R@10 eşdeğeri; itemknn-varsayilan-r10 tur3'te bit-bit sınanır)` ile aynı her şey (varsayilan.yaml, valid_metric R@10, epochs 300, seed/split); değişen tek şey {k, shrink}'nin seed-2019 split'inde 20 denemelik TPE aramasının seçtiği değerleri alması.
+
+- **Arama** (`scripts/arama_kos.py`; protokol `scripts/configs/arama/arama_protokolu.json` + `itemknn.hyper`): hyperopt TPE `n_startup_jobs=10`, `rstate=default_rng(2019)`, `max_evals=20` TAM (`early_stop_fn=None`; RecBole HyperTuning kullanılmaz), valid_metric Recall@10, epoch tavanı 200. Amaç yalnız valid R@10; test değerlendirilmez. Veri/split bir kez kurulur, denemeler süreç içinde koşar (taze koşumla bit-bit eşdeğer). Çıktılar: `{RUN_DIR}/denemeler.jsonl`, `denemeler/dNN/`, `en_iyi.json`, `metrics.json` (test_ yok), `progress.json`. Kuyruk `tur3-arama`, varyant `arama-itemknn`, seed 2019. Tek deneme sınırı 3 dk → dur; kuyruk satır sınırı 60 dk. Kesinti olursa `--devam <önceki RUN_DIR>` ile deterministik sürdürülür (yeni kuyruk adı `<ad>-tekrar`).
+- **Doğrulama:** kuyruk `tur3` (`kos tur3 --kademeli`, beklenti `kuyruk/tur3.beklenti.json`): aşama 1 `itemknn-ayarli-kisa` s2020 epochs=3; aşama 2 s2020–2021; aşama 3 s2022–2024 (n=5, ebeveynle aynı seed kümesi). Komut: `rakip_kos.py --model ItemKNN --config varsayilan.yaml --seed <S> --run-dir {RUN_DIR} --params-json <arama en_iyi.json> --set valid_metric=Recall@10` (epochs 300 = ebeveyn, yaml varsayılanı). metrics.json'a `arama_deneme_sayisi`, `arama_seed` (sayısal; beklenti kuralı), `arama_run_id`, `params_sha256` yazılır. Satır sınırı 5 dk.
+- Satırlar elle yazılmaz: `PY scripts/kuyruk_uret.py tur3-arama` (önce), aramalar bitince `PY scripts/kuyruk_uret.py tur3 --kuru` → `PY scripts/kuyruk_uret.py tur3`. Ebeveyn run_id'leri otomatik (varyant+seed, rc=0, en yeni); eksikse satır yazılmaz (rc=2).
+- Seçilen konfig varsayılanla birebir aynıysa doğrulama satırı eklenmez (protokol `secim_kurali`; üreteç UYARI basar; ayarlı satır = ebeveyn koşumları).
+- Seçim kaydı: `secilen_konfig.json` (üreteç doğrulama kuyruğunu yazarken arama run'ının en_iyi.json'undan kopyalar).
+
+Altyapı kanıtları ve kuyruk tasarımı gerekçesi: `varyantlar/bpr-ayarli/README.md`.

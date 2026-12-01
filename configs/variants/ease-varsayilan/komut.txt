@@ -1,0 +1,6 @@
+# Kayıt amaçlı (kuyruk tur5-varsayilan satırları bunun aynısı; {RUN_DIR} kosum.py tarafından doldurulur)
+python src/rakip_kos.py --model EASE --config varsayilan.yaml --seed <S> --run-dir {RUN_DIR}
+# duman (aşama 1, varyant ease-varsayilan-kisa, seed 2020; epochs etkisiz):
+python src/rakip_kos.py --model EASE --config varsayilan.yaml --seed 2020 --run-dir {RUN_DIR} --set epochs=3
+# kuyruğu yeniden üretmek (dosya varsa reddeder):
+python -X utf8 src/kuyruk_uret.py tur5-varsayilan [--kuru]

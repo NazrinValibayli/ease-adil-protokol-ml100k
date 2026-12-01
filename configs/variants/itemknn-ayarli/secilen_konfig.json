@@ -1,0 +1,350 @@
+{
+  "model": "ItemKNN",
+  "parametreler": {
+    "k": 250,
+    "shrink": 2.0
+  },
+  "varsayilan_parametreler": {
+    "k": 100,
+    "shrink": 0.0
+  },
+  "varsayilan_ile_ayni": false,
+  "gerceklesen_deneme": 20,
+  "max_evals": 20,
+  "benzersiz_konfig": 12,
+  "kesik_deneme": 0,
+  "basarisiz_deneme": 0,
+  "en_iyi_deneme_no": 2,
+  "s2019_valid_recall@10": 0.2259,
+  "arama_seed": 2019,
+  "arama_run_id": "20261010-082827_arama-itemknn_s2019",
+  "duman": false,
+  "durma_nedeni": null,
+  "butce_asildi": false,
+  "toplam_uyari_sa": null,
+  "devam_kaynagi": null,
+  "devam_onbellek_deneme": 0,
+  "sabit_override": {
+    "valid_metric": "Recall@10",
+    "stopping_step": 25,
+    "epochs": 200
+  },
+  "epoch_tavani": 200,
+  "n_startup_jobs": 10,
+  "rstate": "numpy.random.default_rng(2019)",
+  "early_stop_fn": null,
+  "protokol": "preregistration/search_protocol/arama_protokolu-v2.json",
+  "protokol_sha256": "cf62ed520ecd251d",
+  "uzay": "preregistration/search_protocol/itemknn.hyper",
+  "uzay_sha256": "8ca55f1564efa0ac",
+  "uzay_tanimi": [
+    {
+      "ad": "k",
+      "tur": "choice",
+      "deger": "[10,50,100,200,250,300,400]"
+    },
+    {
+      "ad": "shrink",
+      "tur": "choice",
+      "deger": "[0.0,0.1,0.5,1.0,2.0]"
+    }
+  ],
+  "split": {
+    "kayit": "ml-100k_RS811_RO_user_seed2019.json",
+    "yeni": false
+  },
+  "arama_sure_sn": 124.0,
+  "surumler": {
+    "hyperopt": "0.3.0",
+    "recbole": "1.2.1",
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "python": "3.11.17"
+  },
+  "deneme_listesi": [
+    {
+      "deneme_no": 1,
+      "hp": {
+        "k": 400,
+        "shrink": 0.5
+      },
+      "valid_recall@10": 0.2193,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 8.1,
+      "hata": null,
+      "dizin": "denemeler/d01"
+    },
+    {
+      "deneme_no": 2,
+      "hp": {
+        "k": 250,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2259,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.4,
+      "hata": null,
+      "dizin": "denemeler/d02"
+    },
+    {
+      "deneme_no": 3,
+      "hp": {
+        "k": 100,
+        "shrink": 0.5
+      },
+      "valid_recall@10": 0.2156,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 5.2,
+      "hata": null,
+      "dizin": "denemeler/d03"
+    },
+    {
+      "deneme_no": 4,
+      "hp": {
+        "k": 50,
+        "shrink": 0.0
+      },
+      "valid_recall@10": 0.2107,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.4,
+      "hata": null,
+      "dizin": "denemeler/d04"
+    },
+    {
+      "deneme_no": 5,
+      "hp": {
+        "k": 400,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2214,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.5,
+      "hata": null,
+      "dizin": "denemeler/d05"
+    },
+    {
+      "deneme_no": 6,
+      "hp": {
+        "k": 200,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2254,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.2,
+      "hata": null,
+      "dizin": "denemeler/d06"
+    },
+    {
+      "deneme_no": 7,
+      "hp": {
+        "k": 250,
+        "shrink": 0.0
+      },
+      "valid_recall@10": 0.2243,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.2,
+      "hata": null,
+      "dizin": "denemeler/d07"
+    },
+    {
+      "deneme_no": 8,
+      "hp": {
+        "k": 100,
+        "shrink": 0.0
+      },
+      "valid_recall@10": 0.2161,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 5.1,
+      "hata": null,
+      "dizin": "denemeler/d08"
+    },
+    {
+      "deneme_no": 9,
+      "hp": {
+        "k": 400,
+        "shrink": 0.5
+      },
+      "valid_recall@10": 0.2193,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.5,
+      "hata": null,
+      "dizin": "denemeler/d09"
+    },
+    {
+      "deneme_no": 10,
+      "hp": {
+        "k": 10,
+        "shrink": 0.1
+      },
+      "valid_recall@10": 0.2136,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 3.5,
+      "hata": null,
+      "dizin": "denemeler/d10"
+    },
+    {
+      "deneme_no": 11,
+      "hp": {
+        "k": 300,
+        "shrink": 1.0
+      },
+      "valid_recall@10": 0.2252,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.3,
+      "hata": null,
+      "dizin": "denemeler/d11"
+    },
+    {
+      "deneme_no": 12,
+      "hp": {
+        "k": 250,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2259,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.1,
+      "hata": null,
+      "dizin": "denemeler/d12"
+    },
+    {
+      "deneme_no": 13,
+      "hp": {
+        "k": 250,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2259,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 6.1,
+      "hata": null,
+      "dizin": "denemeler/d13"
+    },
+    {
+      "deneme_no": 14,
+      "hp": {
+        "k": 50,
+        "shrink": 1.0
+      },
+      "valid_recall@10": 0.2104,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 4.3,
+      "hata": null,
+      "dizin": "denemeler/d14"
+    },
+    {
+      "deneme_no": 15,
+      "hp": {
+        "k": 300,
+        "shrink": 0.1
+      },
+      "valid_recall@10": 0.2257,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 5.9,
+      "hata": null,
+      "dizin": "denemeler/d15"
+    },
+    {
+      "deneme_no": 16,
+      "hp": {
+        "k": 250,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2259,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 5.9,
+      "hata": null,
+      "dizin": "denemeler/d16"
+    },
+    {
+      "deneme_no": 17,
+      "hp": {
+        "k": 10,
+        "shrink": 0.1
+      },
+      "valid_recall@10": 0.2136,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 3.7,
+      "hata": null,
+      "dizin": "denemeler/d17"
+    },
+    {
+      "deneme_no": 18,
+      "hp": {
+        "k": 250,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2259,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 5.8,
+      "hata": null,
+      "dizin": "denemeler/d18"
+    },
+    {
+      "deneme_no": 19,
+      "hp": {
+        "k": 250,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2259,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 5.8,
+      "hata": null,
+      "dizin": "denemeler/d19"
+    },
+    {
+      "deneme_no": 20,
+      "hp": {
+        "k": 250,
+        "shrink": 2.0
+      },
+      "valid_recall@10": 0.2259,
+      "epoch_sayisi": 1,
+      "best_epoch": 0,
+      "kesik": false,
+      "sure_sn": 5.7,
+      "hata": null,
+      "dizin": "denemeler/d20"
+    }
+  ],
+  "_kaynak": {
+    "run_id": "20261010-082827_arama-itemknn_s2019",
+    "dosya": "runs/20261010-082827_arama-itemknn_s2019/en_iyi.json"
+  }
+}
