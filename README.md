@@ -8,7 +8,7 @@
 Aşağıdaki çalışmanın eksiksiz deney kodu, ön-kayıtlı hipotez kartları, arama yapılandırmaları, analiz betikleri ve deney kayıtları:
 
 > **Adil Ayar Bütçesi Altında Model Sıralaması: ML-100K'da EASE<sup>R</sup>, Ayarlı BPR ve LightGCN'in Ön-Kayıtlı Karşılaştırması**  
-> Ufuk Asıl*, İlker Yoncacı, Nazrin Valibayli — OSTİM Teknik Üniversitesi, Ankara, Türkiye
+> **Yazar:** Nazrin VALIBAYLI (`250801904@ostimteknik.edu.tr`) · **Danışman:** Ufuk ASIL — OSTİM Teknik Üniversitesi, Ankara, Türkiye
 
 ![Altı modelin varsayılan ve ayarlı eksen Recall@10 dağılımları](figures/sekil1_varsayilan_vs_ayarli.png)
 
@@ -93,9 +93,9 @@ Hücreler 5 eşleştirilmiş tohumun (2020–2024) ortalamasını (ve standart s
 | [`analysis/`](analysis/) | İstatistiksel testler (Holm, TOST), Shapley bileşen ayrıştırması, sabır oynatması, popülerlik/aktivite kırılımları ve kanıt derleme betikleri |
 | [`configs/`](configs/) | Model hiperparametre yapılandırmaları, arama uzayları ve protokol parametre dosyaları |
 | [`preregistration/`](preregistration/) | Koşumlardan önce yazılmış ön-kayıtlı hipotez kartları (H01–H14), deney kuyrukları ve beklenti dosyaları |
-| [`results/`](results/) | Tüm turların özet JSON/CSV/MD sonuçları, `evidence.json` kanıt tabanı ve test/kapasite tabloları (ağırlık dosyası içermez) |
+| [`results/`](results/) | Tüm turların özet JSON/CSV/MD sonuçları, sıkıştırılmış `evidence.json.gz` kanıt tabanı ve test/kapasite tabloları (ağırlık dosyası içermez) |
 | [`env/`](env/) | Sabitlenmiş Python ortamı kurulum kılavuzu ve sistem bilgisi |
-| [`figures/`](figures/) | Bu README'de kullanılan yüksek çözünürlüklü Türkçe bulgu grafikleri |
+| [`figures/`](figures/) | Bu README'de kullanılan yüksek çözünürlüklü Türkçe bulgu grafikleri ve grafik veri CSV'leri (`figures/data/`) |
 
 Her klasörün içinde kısa bir Türkçe açıklama (`README.md`) yer alır.
 
@@ -146,7 +146,7 @@ python src/h14_analiz.py
 |---|---|
 | Ön-kayıtlı hipotez kartları (H01–H14) | `preregistration/` |
 | Model yapılandırmaları ve arama uzayları | `configs/` |
-| Birleşik makale kanıt dosyası | `results/evidence.json` |
+| Birleşik makale kanıt dosyası | `results/evidence.json.gz` |
 | Doğrulama, test ve H14 kapasite sonuçları | `results/` |
 | İstatistik, Shapley ve sabır oynatma betikleri | `analysis/` |
 
