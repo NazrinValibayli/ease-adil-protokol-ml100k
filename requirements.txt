@@ -1,0 +1,31 @@
+# Tested with CPython 3.11.17 on CPU (Windows 10). Versions are taken from the experiment
+# environment (`uv pip freeze`); the full freeze is in requirements-lock.txt.
+#
+# Install the CPU build of PyTorch first:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r requirements.txt
+
+# --- used directly by src/ and analysis/ ---
+torch==2.5.1          # >=2.6 changes torch.load(weights_only=True) and breaks RecBole 1.2.1 best-model reload
+recbole==1.2.1        # baseline framework, used unmodified (see env/recbole/YAMALAR.md)
+numpy==1.26.4         # RecBole 1.2.1 predates numpy 2
+scipy==1.17.1
+pandas==2.2.3         # <2.3 (pandas 3.x untested with RecBole 1.2.1)
+pyyaml==6.0.3
+hyperopt==0.3.0       # TPE search (via RecBole HyperTuning)
+certifi==2026.7.22    # TLS for data download / integrity checks
+
+# --- RecBole 1.2.1 runtime dependencies, pinned to the tested versions ---
+colorlog==4.7.2
+colorama==0.4.4
+scikit-learn==1.9.1
+tensorboard==2.21.0
+thop==0.1.1.post2209072238
+tabulate==0.10.0
+plotly==7.1.0
+texttable==1.7.0
+psutil==7.2.2
+ray==2.6.3
+tqdm==4.70.1
+setuptools==80.10.2   # <81: ray 2.6.3 imports pkg_resources
