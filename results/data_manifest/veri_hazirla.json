@@ -1,0 +1,339 @@
+{
+  "tarih": "2026-10-09 23:32:54",
+  "ws": ".",
+  "recbole_kaynak": {
+    "recbole_url_yaml": "https://recbole.s3-accelerate.amazonaws.com/ProcessedDatasets/MovieLens/ml-100k.zip",
+    "recbole_s3_durum": "HTTPError: HTTP Error 403: Forbidden",
+    "recbole_s3_deneme_zamani": "2026-10-09 23:32:59",
+    "config_data_path_override": ".\\data",
+    "config_data_path_cozulen": "<venv>\\Lib\\site-packages\\recbole\\dataset_example\\ml-100k",
+    "override_yok_sayildi": true,
+    "paket_dizini": "<venv>\\Lib\\site-packages\\recbole\\dataset_example\\ml-100k",
+    "dogrulama": [
+      {
+        "dosya": "ml-100k.inter",
+        "paket_sha256": "4edb74e2a81178c2ba9ff381495f754f996c4aea351b1272ca36b43da0935eff",
+        "wheel_RECORD_eslesme": true,
+        "github_v1.2.1_eslesme": true,
+        "ws_kopya_eslesme": true
+      },
+      {
+        "dosya": "ml-100k.item",
+        "paket_sha256": "51d7cdf777ce5c0f5b32c1d947a4a81fe07d75e78abbe761e0cd4d0756064532",
+        "wheel_RECORD_eslesme": true,
+        "github_v1.2.1_eslesme": true,
+        "ws_kopya_eslesme": true
+      },
+      {
+        "dosya": "ml-100k.kg",
+        "paket_sha256": "200a0636fa07c218119a42e5bac7aa3e26e3665a6f919c1b22909bd412b14779",
+        "wheel_RECORD_eslesme": true,
+        "github_v1.2.1_eslesme": true,
+        "ws_kopya_eslesme": true
+      },
+      {
+        "dosya": "ml-100k.link",
+        "paket_sha256": "524dca2c3d62619688ab99b3ec53ea2acb9b64d38eafec3e02bdd0dc6bb7d948",
+        "wheel_RECORD_eslesme": true,
+        "github_v1.2.1_eslesme": true,
+        "ws_kopya_eslesme": true
+      },
+      {
+        "dosya": "ml-100k.user",
+        "paket_sha256": "4f670007d9cfbeb9807e757209af1555b9bcc186bde25e767f67cb67c6dd5972",
+        "wheel_RECORD_eslesme": true,
+        "github_v1.2.1_eslesme": true,
+        "ws_kopya_eslesme": true
+      }
+    ]
+  },
+  "grouplens_indirme": {
+    "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "indirildi_bu_kosumda": true,
+    "resmi_md5_metni": "MD5 (ml-100k.zip) = 0e33842e24a9c977be4e0107933c0723",
+    "resmi_md5": "0e33842e24a9c977be4e0107933c0723",
+    "olculen_md5": "0e33842e24a9c977be4e0107933c0723",
+    "olculen_sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229",
+    "bayt": 4924029,
+    "md5_eslesme": true,
+    "zip_girdi_sayisi": 24
+  },
+  "dosyalar_recbole": [
+    {
+      "yol": "ml-100k/ml-100k.inter",
+      "bayt": 1979230,
+      "satir": 100001,
+      "sha256": "4edb74e2a81178c2ba9ff381495f754f996c4aea351b1272ca36b43da0935eff"
+    },
+    {
+      "yol": "ml-100k/ml-100k.item",
+      "bayt": 66632,
+      "satir": 1683,
+      "sha256": "51d7cdf777ce5c0f5b32c1d947a4a81fe07d75e78abbe761e0cd4d0756064532"
+    },
+    {
+      "yol": "ml-100k/ml-100k.kg",
+      "bayt": 3515608,
+      "satir": 91632,
+      "sha256": "200a0636fa07c218119a42e5bac7aa3e26e3665a6f919c1b22909bd412b14779"
+    },
+    {
+      "yol": "ml-100k/ml-100k.link",
+      "bayt": 21507,
+      "satir": 1599,
+      "sha256": "524dca2c3d62619688ab99b3ec53ea2acb9b64d38eafec3e02bdd0dc6bb7d948"
+    },
+    {
+      "yol": "ml-100k/ml-100k.user",
+      "bayt": 22697,
+      "satir": 944,
+      "sha256": "4f670007d9cfbeb9807e757209af1555b9bcc186bde25e767f67cb67c6dd5972"
+    }
+  ],
+  "dosyalar_grouplens": [
+    {
+      "yol": "raw/ml-100k/allbut.pl",
+      "bayt": 716,
+      "satir": 34,
+      "sha256": "bfc6a75cbd65c74bb38a0b580dbe866af252733dfa9a65a2c4b93258774ee8a3"
+    },
+    {
+      "yol": "raw/ml-100k/mku.sh",
+      "bayt": 643,
+      "satir": 25,
+      "sha256": "7929735c375e89a04340e34de621bf2ea643cd04b0bcda2c6f458e4be961ae71"
+    },
+    {
+      "yol": "raw/ml-100k/README",
+      "bayt": 6750,
+      "satir": 157,
+      "sha256": "4883b8cf340ed0059971b33f56ad3adc88a40792108ebca3d24aafc4c82e8b52"
+    },
+    {
+      "yol": "raw/ml-100k/u.data",
+      "bayt": 1979173,
+      "satir": 100000,
+      "sha256": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490"
+    },
+    {
+      "yol": "raw/ml-100k/u.genre",
+      "bayt": 202,
+      "satir": 20,
+      "sha256": "9757e0d3e6b298159a80dd48eaf938114690e911e39af97a76949ef1663610bb"
+    },
+    {
+      "yol": "raw/ml-100k/u.info",
+      "bayt": 36,
+      "satir": 3,
+      "sha256": "5b0a40b2e47a729ee6203063f6dcf8790c2e63f5a18663e6ee318a72c5f3c27b"
+    },
+    {
+      "yol": "raw/ml-100k/u.item",
+      "bayt": 236344,
+      "satir": 1682,
+      "sha256": "553841ebc7de3a0fd0d6b62a204ea30c1e651aacfb2814c7a6584ac52f2c5701"
+    },
+    {
+      "yol": "raw/ml-100k/u.occupation",
+      "bayt": 193,
+      "satir": 21,
+      "sha256": "cd5fbec9afe345d993a62fc7817df1a4a9079c4feb267b3118763b8fd942137d"
+    },
+    {
+      "yol": "raw/ml-100k/u.user",
+      "bayt": 22628,
+      "satir": 943,
+      "sha256": "f120e114da2e8cf314fd28f99417c94ae9ddf1cb6db8ce0e4b5995d40e90e62c"
+    },
+    {
+      "yol": "raw/ml-100k/u1.base",
+      "bayt": 1586544,
+      "satir": 80000,
+      "sha256": "ce253ec86c448b44fb3ba9a30d12dcfc2e9210cbde71efada3730c22e9ac212a"
+    },
+    {
+      "yol": "raw/ml-100k/u1.test",
+      "bayt": 392629,
+      "satir": 20000,
+      "sha256": "18c6014a4b2c7324f250a63f8904a7b16b2b19f911129e346141507b0cbac950"
+    },
+    {
+      "yol": "raw/ml-100k/u2.base",
+      "bayt": 1583948,
+      "satir": 80000,
+      "sha256": "6c06f0b5df4b256da1a994f3ac66edc8da4d3f09bc9282df6b14d893366d703e"
+    },
+    {
+      "yol": "raw/ml-100k/u2.test",
+      "bayt": 395225,
+      "satir": 20000,
+      "sha256": "4de658d1e04ed9104629509a2e2528fce833ac8e048280183f1df167632038c3"
+    },
+    {
+      "yol": "raw/ml-100k/u3.base",
+      "bayt": 1582546,
+      "satir": 80000,
+      "sha256": "afdc155c291c6edc41c0407e39d7462eb98d341e064f0b0a12175b80b3c4af5d"
+    },
+    {
+      "yol": "raw/ml-100k/u3.test",
+      "bayt": 396627,
+      "satir": 20000,
+      "sha256": "0f548b51c78327de4c156461d3e430b7e5579fe2b5681586a59416e48fd35f6d"
+    },
+    {
+      "yol": "raw/ml-100k/u4.base",
+      "bayt": 1581878,
+      "satir": 80000,
+      "sha256": "219f0f4d40dfe9c5141d425f53fa91ee23ed275f14e280bbf1b50117afb064ca"
+    },
+    {
+      "yol": "raw/ml-100k/u4.test",
+      "bayt": 397295,
+      "satir": 20000,
+      "sha256": "7c02ad0a1e7ab1083c8b9d4b627203a051dd7b5eab46d99fa44de33470de8db9"
+    },
+    {
+      "yol": "raw/ml-100k/u5.base",
+      "bayt": 1581776,
+      "satir": 80000,
+      "sha256": "a9574e59ce961eec2121627760b6e9b0974ce1637b3fe69ac32cb14a4bfab485"
+    },
+    {
+      "yol": "raw/ml-100k/u5.test",
+      "bayt": 397397,
+      "satir": 20000,
+      "sha256": "351cc52e0d15b6c721466276fc24671d40936899e3d01fadeaf312915b8c5634"
+    },
+    {
+      "yol": "raw/ml-100k/ua.base",
+      "bayt": 1792501,
+      "satir": 90570,
+      "sha256": "67b5bcdb380c29f85d56a012ecd88612ae020f30a6730d117a334ee8203b91f2"
+    },
+    {
+      "yol": "raw/ml-100k/ua.test",
+      "bayt": 186672,
+      "satir": 9430,
+      "sha256": "d0497e202417720f57a184ec8c66be2d1afa4ff41bb53787c57b28d6bf79bc42"
+    },
+    {
+      "yol": "raw/ml-100k/ub.base",
+      "bayt": 1792476,
+      "satir": 90570,
+      "sha256": "237254d253b6ad7de84f919d041055428646254f34ed8f562703c899430cd881"
+    },
+    {
+      "yol": "raw/ml-100k/ub.test",
+      "bayt": 186697,
+      "satir": 9430,
+      "sha256": "d54a72d05730d5892062734b2bec73e976f9b713d18c828a18b968d6cce442da"
+    },
+    {
+      "yol": "raw/ml-100k.zip",
+      "bayt": 4924029,
+      "satir": 15582,
+      "sha256": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
+    },
+    {
+      "yol": "raw/ml-100k.zip.md5",
+      "bayt": 54,
+      "satir": 1,
+      "sha256": "4b8a2e5f728f3f05de36543095c669d9388a3bfa7cd78637607583627d52a765"
+    },
+    {
+      "yol": "raw/recbole_github_v1.2.1/ml-100k.inter",
+      "bayt": 1979230,
+      "satir": 100001,
+      "sha256": "4edb74e2a81178c2ba9ff381495f754f996c4aea351b1272ca36b43da0935eff"
+    },
+    {
+      "yol": "raw/recbole_github_v1.2.1/ml-100k.item",
+      "bayt": 66632,
+      "satir": 1683,
+      "sha256": "51d7cdf777ce5c0f5b32c1d947a4a81fe07d75e78abbe761e0cd4d0756064532"
+    },
+    {
+      "yol": "raw/recbole_github_v1.2.1/ml-100k.kg",
+      "bayt": 3515608,
+      "satir": 91632,
+      "sha256": "200a0636fa07c218119a42e5bac7aa3e26e3665a6f919c1b22909bd412b14779"
+    },
+    {
+      "yol": "raw/recbole_github_v1.2.1/ml-100k.link",
+      "bayt": 21507,
+      "satir": 1599,
+      "sha256": "524dca2c3d62619688ab99b3ec53ea2acb9b64d38eafec3e02bdd0dc6bb7d948"
+    },
+    {
+      "yol": "raw/recbole_github_v1.2.1/ml-100k.user",
+      "bayt": 22697,
+      "satir": 944,
+      "sha256": "4f670007d9cfbeb9807e757209af1555b9bcc186bde25e767f67cb67c6dd5972"
+    }
+  ],
+  "tutarlilik": {
+    "inter_basligi": [
+      "user_id:token",
+      "item_id:token",
+      "rating:float",
+      "timestamp:float"
+    ],
+    "recbole_inter_satir": 100000,
+    "grouplens_udata_satir": 100000,
+    "inter_tuple_kume_esit": true,
+    "recbole_tekil_kullanici": 943,
+    "recbole_tekil_oge": 1682,
+    "grouplens_tekil_kullanici": 943,
+    "grouplens_tekil_oge": 1682,
+    "tekrarli_user_item_cifti": 0,
+    "rating_dagilimi": {
+      "1": 6110,
+      "2": 11370,
+      "3": 27145,
+      "4": 34174,
+      "5": 21201
+    },
+    "timestamp_min": 874724710,
+    "timestamp_max": 893286638,
+    "tarih_min_utc": "1997-09-20 03:05:10",
+    "tarih_max_utc": "1998-04-22 23:10:38",
+    "user_basligi": [
+      "user_id:token",
+      "age:token",
+      "gender:token",
+      "occupation:token",
+      "zip_code:token"
+    ],
+    "recbole_user_satir": 943,
+    "grouplens_uuser_satir": 943,
+    "user_id_kumesi_esit": true,
+    "user_tuple_esit": true,
+    "item_basligi": [
+      "item_id:token",
+      "movie_title:token_seq",
+      "release_year:token",
+      "class:token_seq"
+    ],
+    "recbole_item_satir": 1682,
+    "grouplens_uitem_satir": 1682,
+    "item_id_kumesi_esit": true,
+    "grouplens_u_info": [
+      "943",
+      "users",
+      "1682",
+      "items",
+      "100000",
+      "ratings"
+    ]
+  },
+  "toplam_bayt": 32236327,
+  "surumler": {
+    "python": "3.11.17",
+    "recbole": "1.2.1",
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  },
+  "sure_sn": 39.1
+}
